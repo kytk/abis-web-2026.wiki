@@ -11,13 +11,13 @@ macOSで自身でセットアップするのに自信がない方は Dockerコ�
 
 順に確認しながら進めてください。下の目次の他、右側にあるメニューをひとつずつ確認しながら勧めてください。
 
-- [01:PCのスペック](01_PC_requirements)
+- [01: PCのスペック](01_PC_requirements)
 
 - 02:解析環境のセットアップ
-    - [Windows:Dockerのセットアップ](02_1_Windows_Docker)
-    - [macOS:Dockerのセットアップ](02_2_macOS_Docker)
-    - [macOS:ネイティブ環境でのソフトウェアセットアップ](02_3_macOS_native)
-    - [Lin4Neuro_Starter_model](02_4_Lin4Neuro_Starter_model)
+    - [Windows: Dockerのセットアップ](02_1_Windows_Docker)
+    - [macOS: Dockerのセットアップ](02_2_macOS_Docker)
+    - [macOS: ネイティブ環境でのソフトウェアセットアップ](02_3_macOS_native)
+    - [Lin4Neuro Starter model](02_4_Lin4Neuro_Starter_model)
 
 - 03_チュートリアル用テキスト・データ配布リポジトリのセットアップ
     - [2025年12月](03_1_202512)
