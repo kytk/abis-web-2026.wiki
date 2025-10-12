@@ -36,7 +36,7 @@
 - チュートリアルはすべてコンテナ内で作業しますが、テキストなどはすべて外付けのSSDに保存することを想定しております。そのようにすることで、テキストや画像などをWindowsからも見ることができます。空き領域が1TB以上ある外付けSSDを準備することをお勧めします。もちろん十分な容量のある内蔵ハードディスクをお使いの方はそちらで構いません。なお、外付けデバイスは若干ですが速度が落ちます。速度の観点からは USB3.0接続の外付けSSDを推奨します。
 - 外付けSSDの中に "share" フォルダを作成してください。
 
-    <img src="img/docker-win-01.png" width=80%>
+    <img src="img/docker-win-01.png" >
 
 <a id="anchorC"></a>
 
@@ -67,17 +67,17 @@
 - Docker Desktop を実行します。
 - Subscription Service Agreement は "Accept" を選択します。（費用は請求されません）
 
-    <img src="img/docker-win-02.png" width=80%>
+    <img src="img/docker-win-02.png" >
 
 - 次に "Welcome to Docker" という画面になりますが、Dockerのアカウントを作成しないのであれば、 "Skip" を選択します。
 
-    <img src="img/docker-win-03.png" width=80%>
+    <img src="img/docker-win-03.png" >
 
 - Welcome Survey が出た場合、 "Skip" を選択します。（出ない場合もあります）
 - Sign in の画面も "Skip" を選択します。（出ない場合もあります）
 - その後、Docker Desktop のメイン画面となります。
 
-    <img src="img/docker-win-04.png" width=80%>
+    <img src="img/docker-win-04.png" >
 
 <a id="anchorF"></a>
 
@@ -88,27 +88,27 @@
 - コンテナは、「コンテナイメージ」から生成します。
 - チュートリアルのコンテナイメージは、 Docker Hub に登録してあり、そこからダウンロードします。
 
-    <img src="img/docker-win-05.png" width=80%>
+    <img src="img/docker-win-05.png" >
 
 - Docker Desktopの "Search" ダイアログに **kytk/abis-2026** と入力してください。
 - Tag が "latest" となっていることを確認し、 "Pull" をクリックします。
 
-    <img src="img/docker-win-06.png" width=80%>
+    <img src="img/docker-win-06.png" >
 
 - 約30GBのコンテナイメージがダウンロードされ、展開されます。
 - 環境によりますが、40-50分程度かかります。
 - kytk/abis-2026 の部分をクリックすると、プログレスバーが表示されますので、どの程度ダウンロードされたかを把握できます。
 
-    <img src="img/docker-win-07.png" width=80%>
-    <img src="img/docker-win-08.png" width=80%>
+    <img src="img/docker-win-07.png" >
+    <img src="img/docker-win-08.png" >
 
 - ダウンロードが終わると、以下のような画面になります。
 
-    <img src="img/docker-win-09.png" width=80%>
+    <img src="img/docker-win-09.png" >
 
 - コンテナイメージのダウンロード後、左サイドバーの "Images" をクリックします。Image IDの冒頭が "ed6e" で始まっていれば最新版です。
 
-    <img src="img/docker-win-10.png" width=80%>
+    <img src="img/docker-win-10.png" >
 
 <a id="anchorG"></a>
 
@@ -118,19 +118,19 @@
 - Windowsでは、コンテナの起動はターミナルで実行します。
 - Docker Desktopの右下のターミナルアイコンをクリックします。
 
-    <img src="img/docker-win-11.png" width=80%>
+    <img src="img/docker-win-11.png" >
 
 - 初回のみ、 "Enable" をクリックします。
 
-    <img src="img/docker-win-12.png" width=80%>
+    <img src="img/docker-win-12.png" >
 
 - そうすると、下にターミナルが表示されます。
 
-    <img src="img/docker-win-13.png" width=80%>
+    <img src="img/docker-win-13.png" >
 
 - デフォルトでは、"Walkthroughs" というガイドが表示されていますが、それは不要なので、閉じましょう。そうすると、以下のようになるはずです。
 
-    <img src="img/docker-win-14.png" width=80%>
+    <img src="img/docker-win-14.png" >
 
 - 先程、作成した share のパスに移動します。外付けドライブが Dドライブの場合は、以下のようになります。
 
@@ -142,7 +142,7 @@
 
 - スクリーンショットの環境では、外付けSSDはEドライブになっていますので、Eドライブになっています。これは皆様の環境に合わせてください。
 
-    <img src="img/docker-win-15.png" width=80%>
+    <img src="img/docker-win-15.png" >
 
 - これでコンテナを実行する準備ができました。ターミナルに以下をタイプします。（コピペでも大丈夫です）バッククォート *`* をタイプして実行することにより、1行で入力すると同じ意味になります。
 
@@ -159,7 +159,7 @@
 
 - 起動したコンテナのIDが表示されます。文字列は人によって異なります。
 
-    <img src="img/docker-win-16.png" width=80%>
+    <img src="img/docker-win-16.png" >
 
 - 上記のコマンドは以下のような意味になります。
     - `docker run` : コンテナを実行
@@ -173,7 +173,7 @@
 
 - コンテナを起動した後のDocker Desktopの画面は、下のような画像になるはずです。
 
-    <img src="img/docker-win-17.png" width=80%>
+    <img src="img/docker-win-17.png" >
 
 - ここまででDocker Desktopの作業は終了です。最小化してかまいません。
 - これで Lin4Neuro のコンテナが起動しました。
@@ -189,23 +189,23 @@
 
 - 画面左側の歯車アイコンをクリックし、 Scaling Mode を "Local Scaling" に変更します。
 
-    <img src="img/docker-win-18.png" width=80%>
+    <img src="img/docker-win-18.png" >
 
 - "Connect" をクリックすると、パスワードを聞かれます。パスワードは **lin4neuro** となります。
 
-    <img src="img/docker-win-19.png" width=80%>
+    <img src="img/docker-win-19.png" >
 
 - 起動した Lin4Neuro の画面は以下のようになります。
 
-    <img src="img/docker-win-20.png" width=80%>
+    <img src="img/docker-win-20.png" >
 
 - それぞれのパネルのアイコンの役割は以下のようになります。
 
-    <img src="img/docker-win-21.png" width=80%>
+    <img src="img/docker-win-21.png" >
 
 - Windowsでの文字列をコンテナ内のLinuxにコピーしたい場合、もしくは逆にLinuxの画面内の文字列をWindowsにコピーしたい場合は、画面左端にあるクリップボードを使用します。
 
-    <img src="img/docker-win-22.png" width=80%>
+    <img src="img/docker-win-22.png" >
 
 - ここまで来たら、チュートリアルの各回のセットアップのページに移動してください。
 
@@ -219,12 +219,12 @@
 
 - もし、"Walkthroughs" の画面が出ているようでしたら、その部分を閉じます。
 
-    <img src="img/docker-win-23.png" width=80%>
+    <img src="img/docker-win-23.png" >
 
 - コンテナの停止ボタン ■ で呈し、開始/再開ボタン ▷ で再開します。
 
-    <img src="img/docker-win-24.png" width=80%>
-    <img src="img/docker-win-25.png" width=80%>
+    <img src="img/docker-win-24.png" >
+    <img src="img/docker-win-25.png" >
 
 - コンテナは何もしないと約300MBのメモリを消費します。コンテナを終了することで、そのメモリ消費がなくなります。
 - 準備が終わったら、停止して問題ありません。ただ、再開する時は、必ず、外付けSSDを接続してから、再開するようにしてください。そうしないとエラーとなります。
