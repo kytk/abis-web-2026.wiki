@@ -1,14 +1,14 @@
 - [はじめに](#anchor0)
 - [120GB以上ある内蔵SSD/HDD領域の確保](#anchorA)
 - [1TB以上ある外付けSSDの準備](#anchorB)
-- [FreeSurfer の ライセンスの入手](#anchorC)
-- [Docker Desktopのインストール](#anchorD)
-- [ABiS用 Lin4Neuro の Docker イメージのダウンロード](#anchorE)
-- [Dockerイメージからのコンテナ起動](#anchorF)
-- [WebブラウザからLin4Neuroにアクセス](#anchorG)
-- [コンテナの終了と再開](#anchorH)
-- [コンテナの削除](#anchorI)
-- [Docker Desktopのトラブルシューティング](#anchorJ)
+- [FreeSurfer ライセンスの入手](#anchorC)
+- [Docker Desktop のインストール](#anchorD)
+- [Docker Desktop の実行](#anchorE)
+- [ABiS用 Lin4Neuro の Docker イメージのダウンロード](#anchorF)
+- [コンテナの起動](#anchorG)
+- [Webブラウザから Lin4Neuro にアクセス](#anchorH)
+- [コンテナの終了と再開](#anchorI)
+- [コンテナの削除](#anchorJ)
 
 <a id="anchor0"></a>
 
@@ -68,6 +68,8 @@
 - Welcome Survey も "Skip" を選択します。
 - Sign in の画面も "Skip" を選択します。
 
+<a id="anchorF"></a>
+
 ## Dockerイメージのダウンロード
 
 - Dockerでは「コンテナ」を操作します。
@@ -79,6 +81,8 @@
 - 約30GBのコンテナイメージがダウンロードされ、展開されます。
 - 環境によりますが、40-50分程度かかります。
 - コンテナイメージのダウンロード後、左サイドバーの "Images" をクリックします。Image IDの冒頭が "ed6e" で始まっていれば最新版です。
+
+<a id="anchorG"></a>
 
 ## コンテナの起動
 
@@ -119,6 +123,8 @@
 
 - コンテナを起動した後のDocker Desktopの画面は、下のような画像になるはずです。
 
+<a id="anchorH"></a>
+
 ## Webブラウザから Lin4neuro にアクセス
 
 - 起動したコンテナには、ウェブブラウザからアクセスできます。
@@ -135,8 +141,10 @@
 
 - Windowsでの文字列をコンテナ内のLinuxにコピーしたい場合、もしくは逆にLinuxの画面内の文字列をWindowsにコピーしたい場合は、画面左端にあるクリップボードを使用します。
 
-- ここまで来たら、2025年12月のセットアップ　に移動してください。
+- ここまで来たら、チュートリアルの各回のセットアップのページに移動してください。
 
+
+<a id="anchorI"></a>
 
 ## コンテナの終了
 
@@ -144,15 +152,14 @@
 - Docker Desktop のサイドバーの "Containers" をクリックします。
 - コンテナの停止ボタン ■ で呈し、開始/再開ボタン ▷ で再開します。
 - コンテナは何もしないと約300MBのメモリを消費します。コンテナを終了することで、そのメモリ消費がなくなります。
+- 準備が終わったら、停止して問題ありません。ただ、再開する時は、必ず、外付けSSDを接続してから、再開するようにしてください。そうしないとエラーとなります。
+
+<a id="anchorJ"></a>
 
 ## コンテナの削除
 
 - コンテナが不要になったら停止して削除します。
 - 左サイドパネルの "Containers" からコンテナを停止し、ゴミ箱ボタンで削除します。
 - コンテナイメージも削除したい場合は、 "Images" から削除します。なお、チュートリアルが終わるまでは削除しないでください。
-
-## Docker Desktop のアンインストール
-
-- Docker Desktop をアンインストールする場合、コントロールパネルからでなく、画面右下のWindowsのトレイからDockerのアイコンを右クリックし、 "Troubleshoot" を選択肢、そこから "Uninstall" を選択してください。
 
 
