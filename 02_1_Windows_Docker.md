@@ -1,5 +1,5 @@
 - [はじめに](#anchor0)
-- [120GB以上ある内蔵SSD/HDD領域の確保](#anchorA)
+- [128GB以上ある内蔵SSD/HDD領域の確保](#anchorA)
 - [1TB以上ある外付けSSDの準備](#anchorB)
 - [FreeSurfer ライセンスの入手](#anchorC)
 - [Docker Desktop のインストール](#anchorD)
@@ -25,9 +25,9 @@
 
 <a id="anchorA"></a>
 
-## 120GB以上ある内蔵SSD/HDD領域の確保
+## 128GB以上ある内蔵SSD/HDD領域の確保
 
-- チュートリアルで使うLin4Neuroは約110GBを使用します。WindowsのCドライブが120GB以上あいていることをご確認ください。
+- チュートリアルで使う Lin4Neuro はコンテナイメージやコンテナを含めると約110GBを使用します。また、Docker Desktopは約3GB使用します。このため、WindowsのCドライブが128GB以上あいていることをご確認ください。
 
 <a id="anchorB"></a>
 
