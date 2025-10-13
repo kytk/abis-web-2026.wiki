@@ -6,7 +6,7 @@
 - [Docker Desktop のインストール](#anchorE)
 - [Docker Desktop の実行](#anchorF)
 - [Docker Desktop の設定](#anchorG)
-- [ABiS用 Lin4Neuro の Docker イメージのダウンロード](#anchorH)
+- [Docker イメージのダウンロード](#anchorH)
 - [コンテナの起動](#anchorI)
 - [Webブラウザから Lin4Neuro にアクセス](#anchorJ)
 - [コンテナの終了と再開](#anchorK)
@@ -43,7 +43,16 @@
     killall Finder
     ```
 
-- もし、この機能を元に戻すには、先のコマンドの TRUE を FALSE にして実行すれば大丈夫です。（今は実行してもらいたくないので、コマンドは記載しません。）
+- もし、この機能を元に戻すには、先のコマンドの TRUE を FALSE にして実行すれば大丈夫です。
+- 以下は今は実行しないでください。戻したい時にのみ実行してください。
+
+    ```
+    # チュートリアルが終わった後に実行してください
+    defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool FALSE 
+    ```
+
+- なお、外付けSSDをその他のmacに接続したら、隠しファイルはできてしまいますので、できれば、外付けSSDはチュートリアル専用にしておいていただくと、トラブルが少ないと思います。
+
 
 <a id="anchorB"></a>
 
@@ -179,7 +188,7 @@
     - Container nameの枠: abis
     - Ports: 6080
     - Volumes
-        - Host path: 外付けSSDの share (GUIで指定)
+        - Host path: 外付けSSDの share ( "…" をクリックしてGUIで指定)
         - Container path: /home/brain/share
     - Environmental variables
         - platform linux/amd64
@@ -228,7 +237,7 @@
 - ここまで来たら、チュートリアルの各回のセットアップのページに移動してください。
 
 
-<a id="anchorI"></a>
+<a id="anchorK"></a>
 
 ## コンテナの終了
 
@@ -244,7 +253,7 @@
 - 停止しておけば、PCの電源を落としても、再度起動した時に、外付けSSDを接続した後に、コンテナを再開すれば最初のコマンドをタイプせずにそのままウェブブラウザから Lin4Neuro にアクセスできます。
 
 
-<a id="anchorJ"></a>
+<a id="anchorL"></a>
 
 ## コンテナの削除
 
@@ -252,5 +261,3 @@
 - 左サイドパネルの "Containers" からコンテナを停止し、ゴミ箱ボタンで削除します。
 - コンテナイメージも削除したい場合は、 "Images" から削除します。なお、チュートリアルが終わるまでは削除しないでください。
 
-
-<a id="anchor2"></a>
