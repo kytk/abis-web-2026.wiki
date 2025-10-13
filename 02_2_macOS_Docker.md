@@ -69,7 +69,7 @@
 
 - 外付けSSDの中に "share" フォルダを作成してください。
 
-    <img src="img/docker-mac-01.png" >
+    <img src="img/docker-mac-01.svg" >
 
 <a id="anchorD"></a>
 
@@ -98,7 +98,7 @@
 
 - Apple siliconの方は、以下の画面のように、Rosettaのインストール画面が出ることがあります。その場合は、インストールしてください。
 
-    <img src="img/docker-mac-02.png" >
+    <img src="img/docker-mac-02.svg" >
 
 - もし、出ない場合は、ターミナルから以下のコマンドを実行し、Rossetta をインストールしてください。
 
@@ -113,17 +113,17 @@
 - Docker Desktop を実行します。
 - Subscription Service Agreement は "Accept" を選択します。（費用は請求されません）
 
-    <img src="img/docker-mac-03.png" >
+    <img src="img/docker-mac-03.svg" >
 
 - 次に "Welcome to Docker" という画面になりますが、Dockerのアカウントを作成しないのであれば、 "Skip" を選択します。
 
-    <img src="img/docker-mac-04.png" >
+    <img src="img/docker-mac-04.svg" >
 
 - Welcome Survey が出た場合、 "Skip" を選択します。（出ない場合もあります）
 - Sign in の画面も "Skip" を選択します。（出ない場合もあります）
 - その後、Docker Desktop のメイン画面となります。この後、設定に入りますので、画面右上の歯車アイコンをクリックします。
 
-    <img src="img/docker-mac-05.png" >
+    <img src="img/docker-mac-05.svg" >
 
 
 <a id="anchorG"></a>
@@ -133,12 +133,12 @@
 - 設定で、画面左のサイドパネルから "Resources" を選択します。
 - "Advanced" のタブで、"CPU limit" を 4, "Memory Limit" を 8GB に設定します。
 
-    <img src="img/docker-mac-06.png" >
+    <img src="img/docker-mac-06.svg" >
 
 - 同じ画面を下にスクロールし、 "Disk usage limit" を 128GB に設定します。（システムディスクの空き容量が大きい方は、もっと大きく設定しても大丈夫ですが、空き容量を超えないようにしてください）
 - 設定が終わったら、 "Apply & Restart" をクリックして、 Docker Desktop を再起動します。
 
-    <img src="img/docker-mac-07.png" >
+    <img src="img/docker-mac-07.svg" >
 
 <a id="anchorH"></a>
 
@@ -149,28 +149,28 @@
 - コンテナは、「コンテナイメージ」から生成します。
 - チュートリアルのコンテナイメージは、 Docker Hub に登録してあり、そこからダウンロードします。
 
-    <img src="img/docker-mac-08.png" >
+    <img src="img/docker-mac-08.svg" >
 
 - Docker Desktopの "Search" ダイアログに **kytk/abis-2026** と入力してください。
 - Tag が "latest" となっていることを確認し、 "Pull" をクリックします。
 
-    <img src="img/docker-mac-09.png" >
+    <img src="img/docker-mac-09.svg" >
 
 - 約30GBのコンテナイメージがダウンロードされ、展開されます。
 - 環境によりますが、40-50分程度かかります。
 - kytk/abis-2026 の部分をクリックすると、プログレスバーが表示されますので、どの程度ダウンロードされたかを把握できます。
 
-    <img src="img/docker-mac-10.png" >
-    <img src="img/docker-mac-11.png" >
+    <img src="img/docker-mac-10.svg" >
+    <img src="img/docker-mac-11.svg" >
 
 - ダウンロードが終わると、以下のような画面になります。
 
-    <img src="img/docker-mac-12.png" >
+    <img src="img/docker-mac-12.svg" >
 
 - コンテナイメージのダウンロード後、左サイドバーの "Images" をクリックします。Image IDの冒頭が "2b55" で始まっていれば最新版です。
 - なお、スクリーンショットは Intel mac で作成しました。Apple siliconの macOSの場合、kytk/abis-2026 の後に、 !AMD64 のような表示がされます。これは、問題ありません。
 
-    <img src="img/docker-mac-13.png" >
+    <img src="img/docker-mac-13.svg" >
 
 <a id="anchorI"></a>
 
@@ -178,11 +178,11 @@
 
 - Docker Desktop からLin4Neuroのコンテナを起動します。コンテナイメージ横の ▷ をクリックします。
 
-    <img src="img/docker-mac-14.png" >
+    <img src="img/docker-mac-14.svg" >
 
 - "Optional settings" の右側の 下矢印をクリックします。
 
-    <img src="img/docker-mac-15.png" >
+    <img src="img/docker-mac-15.svg" >
 
 - 以下のように入力していきます。Environmental variables は2つ入力しますが、入力項目を増やすには、右にある "+" をクリックします。
 
@@ -197,11 +197,11 @@
 
 - 設定できたら、 "Run" を押してコンテナを起動します。
 
-    <img src="img/docker-mac-16.png" >
+    <img src="img/docker-mac-16.svg" >
 
 - 無事に起動すると、以下のような画面になります。
 
-    <img src="img/docker-mac-17.png" >
+    <img src="img/docker-mac-17.svg" >
 
 - ここまででDocker Desktopの作業は終了です。最小化してかまいません。
 - これで Lin4Neuro のコンテナが起動しました。
@@ -217,23 +217,23 @@
 
 - 画面左側の歯車アイコンをクリックし、 Scaling Mode を "Local Scaling" に変更します。
 
-    <img src="img/docker-mac-18.png" >
+    <img src="img/docker-mac-18.svg" >
 
 - "Connect" をクリックすると、パスワードを聞かれます。パスワードは **lin4neuro** となります。
 
-    <img src="img/docker-mac-19.png" >
+    <img src="img/docker-mac-19.svg" >
 
 - 起動した Lin4Neuro の画面は以下のようになります。
 
-    <img src="img/docker-mac-20.png" >
+    <img src="img/docker-mac-20.svg" >
 
 - それぞれのパネルのアイコンの役割は以下のようになります。
 
-    <img src="img/docker-mac-21.png" >
+    <img src="img/docker-mac-21.svg" >
 
 - macOSでの文字列をコンテナ内のLinuxにコピーしたい場合、もしくは逆にLinuxの画面内の文字列をmacOSにコピーしたい場合は、画面左端にあるクリップボードを使用します。
 
-    <img src="img/docker-mac-22.png" >
+    <img src="img/docker-mac-22.svg" >
 
 - ここまで来たら、チュートリアルの各回のセットアップのページに移動してください。
 
@@ -246,11 +246,11 @@
 - Docker Desktop のサイドバーの "Containers" をクリックします。
 - コンテナの停止ボタン ■ で停止します。
 
-    <img src="img/docker-mac-23.png" >
+    <img src="img/docker-mac-23.svg" >
 
 - コンテナを再開するには、開始/再開ボタン ▷ をクリックするだけです。
 
-    <img src="img/docker-mac-24.png" >
+    <img src="img/docker-mac-24.svg" >
 
 - コンテナは何もしないと約300MBのメモリを消費します。コンテナを停止することで、そのメモリ消費がなくなります。
 - 準備が終わったら、停止して問題ありません。ただ、再開する時は、必ず、外付けSSDを接続してから、再開するようにしてください。そうしないとエラーとなります。
@@ -274,5 +274,4 @@
     - macOSの上のメニューから、Docker Desktop のアイコンを右クリックし、 "Troubleshoot" をクリックします。
     - Troubleshoot の画面で、 "Uninstall" をクリックします。
 
-    <img src="img/docker-mac-25.png" >
     <img src="img/docker-mac-25.svg" >
