@@ -1,254 +1,255 @@
 - [はじめに](#anchor0)
-- [512GB以上あるハードディスク領域の確保](#anchorA)
-- [Finderからターミナルを開くための設定](#anchorB)
-- [チュートリアル用Lin4Neuro仮想アプライアンスのダウンロード (1-2時間)](#anchorC)
-- [VirtualBox 7.1.4 のインストール (20分)](#anchorD)
-- [Lin4Neuro仮想アプライアンスのインポート (20分)](#anchorE)
-- [仮想マシンの設定 (5分)](#anchorF)
-- [Lin4Neuroの起動 (5分)](#anchorG)
-- [参考. 仮想マシンの削除](#anchorH)
+- [隠しファイルが作成されないための設定](#anchorA)
+- [128GB以上ある内蔵SSD/HDD領域の確保](#anchorB)
+- [1TB以上ある外付けSSDの準備](#anchorC)
+- [FreeSurfer ライセンスの入手](#anchorD)
+- [Docker Desktop のインストール](#anchorE)
+- [Docker Desktop の実行](#anchorF)
+- [Docker Desktop の設定](#anchorG)
+- [ABiS用 Lin4Neuro の Docker イメージのダウンロード](#anchorH)
+- [コンテナの起動](#anchorI)
+- [Webブラウザから Lin4Neuro にアクセス](#anchorJ)
+- [コンテナの終了と再開](#anchorK)
+- [コンテナの削除](#anchorL)
 
 <a id="anchor0"></a>
 
 ## はじめに
 
-- **チュートリアルの準備には、約4-5時間必要となります。時間に十分に余裕をもって準備をされてください。なお、準備が終わった方にのみ当日のPumbleのリンクが表示されますので、必ず準備を行ってください。準備なしの参加はできません**。
+- **チュートリアルの準備には、約4-5時間必要となります。時間に十分に余裕をもって準備をされてください。なお、準備が終わった方にのみ当日のPumbleのリンクおよびZoomのリンクが表示されますので、必ず準備を行ってください。準備なしの参加はできません**。
 
-- チュートリアルは完全オンライン開催ですが、ここに示すVirtualBox＋Lin4Neuroの組み合わせで参加することで、チューターや講師による手厚いサポートが受けることができます。脳画像解析の初心者の方々は記載されている通りに事前準備を行いチュートリアルへ参加することを強く推奨します。
-
-- 自分自身で基礎的なトラブルシューティングが行える脳画像解析の経験が豊富な中級者以上の方々は、受講者専用サイトに記載されている以外の解析環境（例えば受講者自身が構築した解析環境など）でもチュートリアルに参加可能ですが、チューターによるサポートは限定されますので、ご理解、ご協力の程、よろしくお願いします。
+- チュートリアルは完全オンライン開催ですが、ここに示す Docker + Lin4Neuro の組み合わせで参加することで、チューターや講師による手厚いサポートが受けることができます。脳画像解析の初心者の方々は記載されている通りに事前準備を行いチュートリアルへ参加することを強く推奨します。
 
 - 準備ができた方は、1月、2月、3月のデータ入手をしていただきますので、そちらのページに移動してください。
 
-- Lin4Neuroはチュートリアルにあわせてアップデートされています。**過去のLin4Neuroは使用できませんのでご注意ください**。
+- Lin4Neuroのダウンロードで約30GBダウンロードします。Pocket Wi-Fiなどでは契約の上限に達してしまう可能性もありますので、職場やご自宅のLAN環境から作業してください。
 
-- Lin4Neuroのダウンロードで約30GBダウンロードします。Pocket Wi-Fiなどでは契約の上限に達してしまう可能性もありますので、職場やご自宅のLAN環境から作業してくださ
-い。
 
 <a id="anchorA"></a>
 
-## 512GB以上あるハードディスク領域の確保
+## 隠しファイルが作成されないための設定
 
-- チュートリアルで使うLin4Neuroは最大512GBのハードディスクの設定がなされています。チュートリアルはすべて仮想マシン内で解析を行いますので、基本、空き領域が512GB以上ある外付けSSDを準備することをお勧めします。もちろん十分な容量のある内蔵ハードディスクをお使いの方はそちらで構いません。なお、外付けデバイスは若干ですが速度が落ちます。速度の観点からは USB3.0接続の外付けSSDを推奨します。SDカードは速度が非常に遅いため、使えません。
+- macOSはデフォルトで、 `.DS_Store` `._ファイル名` というファイルを作成します。これが共有フォルダの中に作成されると Docker Desktopがうまく動作しなくなります。そのため、これが作られないようにします。
 
-- 準備したSSDの中に `VMs` というフォルダを作成してください。後ほど、ここにLin4Neuroの仮想マシンをインストールします。
+- macOSの「ユーティリティ」→ 「ターミナル」と選んでターミナルを起動し、以下のコマンドを入力（もしくはコピペ）してください。
+
+    ```
+    defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool TRUE
+    ```
+
+- その後、以下を実行し、Finderを再起動します。
+
+    ```
+    killall Finder
+    ```
+
+- もし、この機能を元に戻すには、先のコマンドの TRUE を FALSE にして実行すれば大丈夫です。（今は実行してもらいたくないので、コマンドは記載しません。）
 
 <a id="anchorB"></a>
 
-## Finderからターミナルを開くための設定
+## 128GB以上ある内蔵SSD/HDD領域の確保
 
-以下の方法に従って、Finderからターミナルを開くための設定を行います。
-
-- macOSのメニューから「システム設定」を開き、「キーボード」を選択します。
-
-    <img src="img/macOS_keyboard_01.png" width="70%">
-
-- 「ショートカット」のタブから「サービス」を選択し、「ファイルとフォルダ」のすぐ下にある「フォルダに新規ターミナル」にチェックを入れます。すでにチェックが入っている場合は何もしなくて大丈夫です。
-
-    <img src="img/macOS_keyboard_02.png" width="70%">
-
+- チュートリアルで使う Lin4Neuro はコンテナイメージやコンテナを含めると約110GBを使用します。また、Docker Desktopは約3GB使用します。このため、お使いのMacの内蔵ディスクが128GB以上あいていることをご確認ください。
 
 <a id="anchorC"></a>
 
-## チュートリアル用Lin4Neuro仮想アプライアンスのダウンロード (所要時間約3-4時間)
+## 1TB以上ある外付けSSDの準備
 
-<お詫び> 2024年12月26日18:55より前にダウンロードされた方は、古いバージョンのリンクでした。改めてダウンロードしてください。
+- チュートリアルはすべてコンテナ内で作業しますが、テキストなどはすべて外付けのSSDに保存することを想定しております。そのようにすることで、テキストや画像などをmacOSからも見ることができます。空き領域が1TB以上ある外付けSSDを準備することをお勧めします。もちろん十分な容量のある内蔵ハードディスクをお使いの方はそちらで構いません。なお、外付けデバイスは若干ですが速度が落ちます。速度の観点からは USB3.0接続の外付けSSDを推奨します。
 
-以下からダウンロードしてください。約30GBありますのでダウンロードには時間がかかります。Dropbox Transfer というシステムを利用しています。
+- 外付けSSDの中に "share" フォルダを作成してください。
 
-- [L4N-2204-ABiS-25-20241208.ova](https://www.dropbox.com/t/ckUO8Qh851x7x8xp) のダウンロード
-
-    <img src="img/dropbox_transfer_1208.png" width="40%">
-
-- L4N-2204-ABiS-25-20241208.ovaのmd5値は、`8e0862593a4e2809c581a6c8b101ee70` に
-なります。ファイルサイズの検証にお使いください。
-
-    - ターミナルから、`openssl md5 L4N-2204-ABiS-25-20241208.ova` で確認できます。
-
+    <img src="img/docker-mac-01.png" >
 
 <a id="anchorD"></a>
 
-## VirtualBox 7.1.4以降 のインストール (所要時間約10分)
+## FreeSurferのライセンスの入手
 
-チュートリアルでは、**VirtualBox 7.0.22以降**の上で Lin4Neuro を動作させます。最新版の Lin4Neuro は、VirtualBox 7.0.22 で作成されたため、前のバージョンのVirtualBoxを使用の方は必ず7.0.22以降にアップデートしてください。
+- 以下のリンクに必要事項を記載すると、メールアドレスに license.txt が送付されます。
 
-- VirtualBox 7.1 がリリースされたため、VirtualBox 7.0.x をご利用されている方は、VirtualBoxのメニューから 「VirtualBox」→「アップデートを確認...」からVirtualBox 7.0.22 にアップデートしていただいても大丈夫ですし、以下のインストラクションに従って7.1にアップグレードしてもかまいません。
+    - https://surfer.nmr.mgh.harvard.edu/registration.html
 
-- [VirtualBoxのサイト](https://www.virtualbox.org/wiki/Downloads) から、macOS用のVirtualBoxのインストーラーをダウンロードします。
-    - 右のリンクから直接インストーラーをダウンロードできます [Intel mac用インストーラー VirtualBox 7.1.4](https://download.virtualbox.org/virtualbox/7.1.4/VirtualBox-7.1.4-165100-OSX.dmg)。
+- 送付された license.txt を外付けドライブの share の中に保存してください。
 
-- ダウンロードしたインストーラーを用いてVirtualBox 7.1.4 をインストールします。
-- インストール後、VirtualBoxを起動します。
-
-    <img src="img/macOS_vb7.1_00.png" width="70%">
 
 <a id="anchorE"></a>
 
-## Lin4Neuro仮想アプライアンスのインポート (所要時間約15分) 
+## Docker Desktop のインストール
 
-- ダウンロードした仮想アプライアンス (L4N-2204-ABiS-25-20241208.ova) を用いて仮想マシンをインポートします。
+- Docker Desktopのインストーラーを下記から入手します。
 
-- VirtualBoxのメニューから **インポート** をクリックします。
+    - Apple silicon
+        - https://desktop.docker.com/mac/main/arm64/Docker.dmg
 
-    <img src="img/macOS_vb7.1_01.png" width="70%">
+    - Intel mac
+        - https://desktop.docker.com/mac/main/amd64/Docker.dmg
 
-- 「ソース」の「ファイル」に、ダウンロードした **L4N-2204-ABiS-25-20241208.ova** を指定します(スクリーンショットは1201.ovaとなっていますが、アップデートしましたので、1208.ovaが正しいです)。
+- インストーラーを実行し、通常のプログラムのようにインストールします。
 
-    <img src="img/macOS_vb7.1_02.png" width="60%">
+- Apple siliconの方は、以下の画面のように、Rosettaのインストール画面が出ることがあります。その場合は、インストールしてください。
 
-- その次に、「設定」をクリックします。
+    <img src="img/docker-mac-02.png" >
 
-    <img src="img/macOS_vb7.1_03.png" width="60%">
+- もし、出ない場合は、ターミナルから以下のコマンドを実行し、Rossetta をインストールしてください。
 
-- 設定画面が出ます。ひとつだけ気をつけていただきたいのが、 **Machine Base Folder** です。このフォルダの下に仮想マシンがインストールされます。必ず、**先程作った VMs フォルダを指定してください。**例では、`/Volumes/ExtremeSSD/VMs` を指定しています。
-
-- 設定を確認したうえで、 **完了** をクリックしてください。
-- インポートには10−15分程度かかります。辛抱強くお待ちください。
-
-- インポートが終了すると、VirtualBoxのメイン画面に、 **L4N-2204-ABiS-25** が表示されます。
-
-    <img src="img/macOS_vb7.1_04.png" width="70%">
+    ```
+    softwareupdate --install-rosetta --agree-to-license
+    ```
 
 <a id="anchorF"></a>
 
-## 仮想マシンの設定 (所要時間約5分) 
+## Docker Desktop の実行
 
-### 1. メモリの設定
+- Docker Desktop を実行します。
+- Subscription Service Agreement は "Accept" を選択します。（費用は請求されません）
 
-- **脳画像解析ソフトの一部(CONN, MRtrix, FreeSurferなど)はメモリをかなり消費します。そのため、ホストPCにメインメモリが16GB以上ある場合、メモリはデフォルトの4GBでなく、できたら8GBを割り当てることを推奨します。**
+    <img src="img/docker-mac-03.png" >
 
-- VirtualBoxのメイン画面で、L4N-2204-ABiS-25をクリックし、選択してから、 **設定** をクリックします。
+- 次に "Welcome to Docker" という画面になりますが、Dockerのアカウントを作成しないのであれば、 "Skip" を選択します。
 
-    <img src="img/macOS_vb7.1_05.png" width="70%">
+    <img src="img/docker-mac-04.png" >
 
-- 設定画面の **システム** をクリックします。
+- Welcome Survey が出た場合、 "Skip" を選択します。（出ない場合もあります）
+- Sign in の画面も "Skip" を選択します。（出ない場合もあります）
+- その後、Docker Desktop のメイン画面となります。この後、設定に入りますので、画面右上の歯車アイコンをクリックします。
 
-- メインメモリーがデフォルトでは、4096MB、すなわち4GBとなっています。これを、ご自身のPCのメモリが16GB以上ならば、増やしてください。macOSが安定して動くためには、システムに最低4GB(できれば8GB)を与えることは必要です。そのうえで、Lin4Neuroのメモリを増やすことで、動きが改善します。お使いのPCが16GBのメモリを搭載しているならば、仮想マシンに8GB (8192MB)と設定してあげてください。1GB=1024MBです。なお、ご自身のメモリの最大量は、「メインメモリ」の一番右側にある数字からわかります。下図では、32768となっているので、32768/1024=32 で 32GBのメモリが搭載されていることがわかります。
+    <img src="img/docker-mac-05.png" >
 
-    <img src="img/macOS_vb7.1_06.png" width="70%">
-
-### 2. 共有フォルダの設定
-
-- 2022年12月以降、チュートリアルでは原則共有フォルダは使いません。皆様がLin4Neuroとホストマシンのデータをやりとりしたい時のための設定となります。
-
-- 数GB以上あいているところに、Finderから、 **share** というフォルダを作成します。すべて小文字で作成してください。仮想マシンのために作成した "VMs" フォルダの中に "share" を作るとわかりやすいかもしれません。
-
-- 設定画面で **共有フォルダー** をクリックしたうえで、画面右側の共有フォルダを追加するアイコンをクリックします。
-
-    <img src="img/macOS_vb7.1_07.png" width="70%">
-
-- **フォルダーのパス** の右側の▼から、**その他...** を選択し、先程作成した **share** フォルダを選択します。例では、/Volumes/ExtremeSSD/VMs/share となっています。
-
-- フォルダー名が **share** になっていることを確認します。Lin4Neuroでは、共有フォルダ名が share であることで共有できるように事前に設定されているので、ここが違う名前だと認識されません。ご注意ください。
-
-    <img src="img/macOS_vb7.1_08.png" width="70%">
-
-- **読み込み専用** と **自動マウント** は**チェックが入っていない**ことを確認してください。
-
-- このうえで、 **<kbd>OK</kbd>** をクリックします。
-
-    <img src="img/macOS_vb7.1_09.png" width="70%">
-
-- これで、設定は終了です。
 
 <a id="anchorG"></a>
 
-## Lin4Neuroの起動 (所要時間約5分)
+## Docker Desktop の設定
 
-- VirtualBoxのメイン画面から、 **L4N-2204-ABiS-25** を選択したうえで、 **起動** をクリックします。
+- 設定で、画面左のサイドパネルから "Resources" を選択します。
+- "Advanced" のタブで、"CPU limit" を 4, "Memory Limit" を 8GB に設定します。
 
-    <img src="img/macOS_vb7.1_10.png" width="70%">
+    <img src="img/docker-mac-06.png" >
 
-- 下図のような画面になります。Enter/return を押すかそのまま待てば自動で起動します。
-
-    <img src="img/macOS_vb7.1_11.png" width="70%">
-
-- ログイン画面が立ち上がります。パスワードは **lin4neuro** です。すべて小文字です。
-
-    <img src="img/macOS_vb7.1_12.png" width="70%">
-
-### Guest Additions のアップグレード
-
-- Lin4Neuroを作成した環境はVirtualBox 7.0.22であったため、7.1.4の方が新しい環境です。そのため、Guest Additionsをアップグレードします。VirtualBoxのメニューから、 "Devices" → "Upgrade Guest Additions..." をクリックすれば大丈夫です。5分程度でアップグレードされます。
-
-    <img src="img/macOS_vb7.1_13.png" width="70%">
-
-- アップグレード後、再起動します。
-
-### キーボードの設定
-
-- 現在、日本語・英語キーボードどちらにも対応できるようになっていますが、ご自身の環境にあわせて調整します。
-- 画面右下のキーボードキー "a" となっているアイコンを右クリックし、「設定」をクリックします。
-
-    <img src="img/vb7.1_15.png" width="70%">
-
-- 時々、アイコンが表示されない場合があります。その時は、左下のメニューから「設定
-」→「Fcitx5の設定」と選択していただければ同じ画面が出ます。
-
-#### 日本語キーボードの方
-
-- 「キーボード - 英語(US)」を真ん中の→ボタンで移動します。「キーボード - 日本語」と「mozc」だけが表示されるようにして、「適用」をクリックして閉じます。
-
-    <img src="img/vb7.1_16.png" width="70%">
-
-#### 英語キーボードの方
-
-- 「キーボード - 日本語」を真ん中の→ボタンで移動します。「キーボード - 英語(US)」と「mozc」だけが表示されるようにして、「適用」をクリックして閉じます。
-
-    <img src="img/vb7.1_17.png" width="70%">
-
-- 日本語と英語の切り替えは、「半角/全角」または「Ctrl + スペース」で切り替えられます。
-
-
-### プロキシサーバーを使っている場合(該当する方のみ)
-
-- PCがプロキシサーバを経由して外部ネットワークに接続されている場合は、先にターミナルから以下のコマンドを入力し、システムに対するプロキシ設定およびGitに対するプロキシ設定を行って下さい。
-
-    ```
-    #システムのプロキシ設定
-    cat << 'EOS' > proxy.sh
-    MY_PROXY_URL="プロキシ名:ポート番号"
-    
-    HTTP_PROXY=$MY_PROXY_URL
-    HTTPS_PROXY=$MY_PROXY_URL
-    FTP_PROXY=$MY_PROXY_URL
-    http_proxy=$MY_PROXY_URL
-    https_proxy=$MY_PROXY_URL
-    ftp_proxy=$MY_PROXY_URL
-
-    export HTTP_PROXY HTTPS_PROXY FTP_PROXY http_proxy https_proxy ftp_proxy
-    EOS
-
-    sudo cp proxy.sh /etc/profile.d/proxy.sh
-    source /etc/profile.d/proxy.sh
-    ```
-
-
-    ```
-    #gitの設定
-    git config --global http.proxy  http://プロキシ名:ポート番号
-    git config --global https.proxy http://プロキシ名:ポート番号
-    ```
-
-- プロキシ名やポート番号は、所属機関･部署のネットワーク管理者にお尋ね下さい。
-
-- プロキシ設定が不要になった時は、以下のコマンドによって解除できます：
-
-    ```
-    git config --global --unset http.proxy
-    git config --global --unset https.proxy
-    ```
+- 同じ画面を下にスクロールし、 "Disk usage limit" を 128GB に設定します。（システムディスクの空き容量が大きい方は、もっと大きく設定しても大丈夫ですが、空き容量を超えないようにしてください）
 
 <a id="anchorH"></a>
 
-## 参考. 仮想マシンの削除 (チュートリアル後、不要になった場合)
+## Dockerイメージのダウンロード
 
-1. 仮想マシンを削除するには、VirtualBoxのメイン画面で、削除したい仮想マシンを選び、右クリックをして、**除去(R)...** を選択します。
+    <img src="img/docker-mac-07.png" >
 
-    <img src="img/vb7.1_18.png" width="70%">
+- Dockerでは「コンテナ」を操作します。
+- このコンテナは、処理に必要なソフトなどがまとめて入っているものと考えてください。
+- コンテナは、「コンテナイメージ」から生成します。
+- チュートリアルのコンテナイメージは、 Docker Hub に登録してあり、そこからダウンロードします。
 
-2. 次にあらわれる画面で、**すべてのファイルを削除** を選択します。
+    <img src="img/docker-mac-08.png" >
 
-    <img src="img/vb7.1_19.png" width="60%">
+- Docker Desktopの "Search" ダイアログに **kytk/abis-2026** と入力してください。
+- Tag が "latest" となっていることを確認し、 "Pull" をクリックします。
+
+    <img src="img/docker-mac-09.png" >
+
+- 約30GBのコンテナイメージがダウンロードされ、展開されます。
+- 環境によりますが、40-50分程度かかります。
+- kytk/abis-2026 の部分をクリックすると、プログレスバーが表示されますので、どの程度ダウンロードされたかを把握できます。
+
+    <img src="img/docker-mac-10.png" >
+    <img src="img/docker-mac-11.png" >
+
+- ダウンロードが終わると、以下のような画面になります。
+
+    <img src="img/docker-mac-12.png" >
+
+- コンテナイメージのダウンロード後、左サイドバーの "Images" をクリックします。Image IDの冒頭が "2b55" で始まっていれば最新版です。
+- なお、スクリーンショットは Intel mac で作成しました。Apple siliconの macOSの場合、kytk/abis-2026 の後に、 !AMD64 のような表示がされます。これは、問題ありません。
+
+    <img src="img/docker-mac-13.png" >
+
+<a id="anchorI"></a>
+
+## コンテナの起動
+
+- Docker Desktop からLin4Neuroのコンテナを起動します。コンテナイメージ横の ▷ をクリックします。
+
+    <img src="img/docker-mac-14.png" >
+
+- "Optional settings" の右側の 下矢印をクリックします。
+
+    <img src="img/docker-mac-15.png" >
+
+- 以下のように入力していきます。Environmental variables は2つ入力しますが、入力項目を増やすには、右にある "+" をクリックします。
+
+    - Container nameの枠: abis
+    - Ports: 6080
+    - Volumes
+        - Host path: 外付けSSDの share (GUIで指定)
+        - Container path: /home/brain/share
+    - Environmental variables
+        - platform linux/amd64
+        - shm-size 2g
+
+- 設定できたら、 "Run" を押してコンテナを起動します。
+
+    <img src="img/docker-mac-16.png" >
+
+- 無事に起動すると、以下のような画面になります。
+
+    <img src="img/docker-mac-17.png" >
+
+- ここまででDocker Desktopの作業は終了です。最小化してかまいません。
+- これで Lin4Neuro のコンテナが起動しました。
+
+<a id="anchorJ"></a>
+
+## Webブラウザから Lin4neuro にアクセス
+
+- 起動したコンテナには、ウェブブラウザからアクセスできます。
+- 普段お使いのウェブブラウザを起動し、アドレスに以下を入力します。スクリーンショットは Safari となります。
+
+    - localhost:6080/vnc.html
+
+- 画面左側の歯車アイコンをクリックし、 Scaling Mode を "Local Scaling" に変更します。
+
+    <img src="img/docker-mac-18.png" >
+
+- "Connect" をクリックすると、パスワードを聞かれます。パスワードは **lin4neuro** となります。
+
+    <img src="img/docker-mac-19.png" >
+
+- 起動した Lin4Neuro の画面は以下のようになります。
+
+    <img src="img/docker-mac-20.png" >
+
+- それぞれのパネルのアイコンの役割は以下のようになります。
+
+    <img src="img/docker-mac-21.png" >
+
+- macOSでの文字列をコンテナ内のLinuxにコピーしたい場合、もしくは逆にLinuxの画面内の文字列をmacOSにコピーしたい場合は、画面左端にあるクリップボードを使用します。
+
+    <img src="img/docker-mac-22.png" >
+
+- ここまで来たら、チュートリアルの各回のセットアップのページに移動してください。
+
+
+<a id="anchorI"></a>
+
+## コンテナの終了
+
+- コンテナを終了するためには、まずは、Linuxが起動しているブラウザを閉じます。
+- Docker Desktop のサイドバーの "Containers" をクリックします。
+- コンテナの停止ボタン ■ で呈し、開始/再開ボタン ▷ で再開します。
+
+    <img src="img/docker-mac-23.png" >
+    <img src="img/docker-mac-24.png" >
+
+- コンテナは何もしないと約300MBのメモリを消費します。コンテナを終了することで、そのメモリ消費がなくなります。
+- 準備が終わったら、停止して問題ありません。ただ、再開する時は、必ず、外付けSSDを接続してから、再開するようにしてください。そうしないとエラーとなります。
+- 停止しておけば、PCの電源を落としても、再度起動した時に、外付けSSDを接続した後に、コンテナを再開すれば最初のコマンドをタイプせずにそのままウェブブラウザから Lin4Neuro にアクセスできます。
+
+
+<a id="anchorJ"></a>
+
+## コンテナの削除
+
+- コンテナが不要になったら停止して削除します。
+- 左サイドパネルの "Containers" からコンテナを停止し、ゴミ箱ボタンで削除します。
+- コンテナイメージも削除したい場合は、 "Images" から削除します。なお、チュートリアルが終わるまでは削除しないでください。
+
 
 <a id="anchor2"></a>
