@@ -1,3 +1,5 @@
+**注意** このページは現在構築中です。まだ使用しないでください。
+
 - [はじめに](#anchor0)
 - [前提条件](#anchor1)
 - [インストールが必要なソフトウェア](#anchor2)
@@ -9,13 +11,14 @@
 
 - **チュートリアルの準備には、約4-5時間必要となります。時間に十分に余裕をもって準備をされてください。特に、macOS native環境では、想定通りにうまくいかないことも十分考えられます。このため、早めの準備をお願いします。準備なしの参加はできません**。
 
-- 本セクションでは、Lin4Neuro を使わずに、macOS native 環境でのチュートリアルのセットアップ方法を記載します。Intel mac でも Apple silicon でも対応可能です。ただし、この方法でのセットアップのサポートは限られることをご了承ください(個人個人で環境がかなり異なるためです)。
+- 本セクションでは、macOS native 環境でのチュートリアルのセットアップ方法を記載します。Intel mac でも Apple silicon でも対応可能です。ただし、この方法でのセットアップのサポートは限られることをご了承ください(個人個人で環境がかなり異なるためです)。
 
 
 <a id="anchor1"></a>
 ## 前提条件
 
 - CPUは Intel でも Apple silicon でも問いません。CPUによって対応が異なる場合にはそのように記しますので、ご自身の環境にあわせて対応してください。
+- OSですが、macOS 15 (Sequoia) までしか対応しておりません。FreeSurferはまだ macOS 26 には対応しておりませんのでご注意ください。macOS 26 の方は、Docker Desktopを使った Lin4Neuro で受講してください。
 - ターミナルはデフォルトの zsh を使用します。bashの方は、.zprofileに記載する内容を.bash_profileに記載すると読み替えてください。
 
 
@@ -25,25 +28,23 @@
 ### 全期間共通していれる必要があるもの
 - git
 - homebrew
-- Jupyter Notebook (bashとoctaveカーネル含む)
 
-### 2025年1月
+### 2025年12月
 - Octave
 - AlizaMS
 - MRIcroGL
 - tree
 - FSL
 
-### 2025年2月
+### 2026年1月
 - FreeSurfer
 - FSL
 - MRtrix3
 - ANTs
-- NODDI toolbox
 
 ### 2025年3月
-- SPM
-- CONN
+- CONN22v2407
+- SPM25
 
 <a id="anchor3"></a>
 ## ソフトウェア毎のインストールおよび確認方法
@@ -121,64 +122,6 @@
 
 ----
 
-## Python3の仮想環境構築【CPU共通】【バージョン指定なし】
-### Python3の仮想環境構築の準備: Anacondaの無効化
-- ターミナルを起動します。
-- ターミナルに以下のように、最初に (base) と表示されている方は、Anacondaが有効になっています。
-
-    ```
-    (base) ユーザ名@ホスト名:~$
-    ```
-
-- この場合は、以下によって一時的にAnacondaを無効にできます。
-
-    ```
-    conda deactivate
-
-    ```
-
-- これにより、ターミナルの表示は以下になり、(base)の表示がなくなります。
-
-    ```
-    ユーザ名@ホスト名:~$
-    ```
-
-- ホームディレクトリの下に abis を作成し、その下に仮想環境 python-abis を作成します（2024年にこの作業をやった方は、次の「Pythonのライブラリのインストール」に進んでください）。
-
-    ```
-    mkdir -p ~/abis
-    cd ~/abis
-    python3 -m venv python-abis
-    source python-abis/bin/activate
-
-    ```
-
-- そうすると、以下のように表示が変わります。
-    ```
-    (python-abis) ユーザ名@ホスト名:~$
-    ```
-
-### Pythonのライブラリのインストール
-- 以下をコピペして様々なPythonのライブラリをインストールします。なお、2024年に abisチュートリアル を受講した方もコピペすることで、アップデートできます。
-
-    ```
-    python3 -m pip install -U pip
-    pip install -U pydicom python-gdcm heudiconv numpy nibabel
-    pip install -U jupyter notebook
-    pip install -U bash_kernel octave_kernel
-    python3 -m bash_kernel.install
-
-    ```
-
-- これで、クリーンなPython環境が構築できます。以下のコマンドで、仮想環境を終了します。
-
-    ```
-    deactivate
-
-    ```
-
-----
-
 ## Octave 【CPU共通】【バージョン指定なし】
 ### Octaveのインストール
 - Homebrew 経由でインストールするのが簡単です。
@@ -229,10 +172,10 @@
 
 ----
 
-## dcm2niix 【CPU共通】【バージョン v1.0.20241211】
+## dcm2niix 【CPU共通】【バージョン v1.0.20250506】
 ### dcm2niix のインストール
 - 最新版のdcm2iix は以下のリンクから入手できます。
-    - https://github.com/rordenlab/dcm2niix/releases/download/v1.0.20241211/dcm2niix_mac.zip
+    - https://github.com/rordenlab/dcm2niix/releases/download/v1.0.20250506/dcm2niix_mac.zip
 
 - Safariでダウンロードするとzipは既に展開されるかもしれません。ターミナルから以下のようにしてください。
 
@@ -273,8 +216,8 @@
 
     ```
     Compression will be faster with 'pigz' installed http://macappstore.org/pigz/
-    Chris Rorden's dcm2niiX version v1.0.20240202  (JP2:OpenJPEG) (JP-LS:CharLS) Clang12.0.0 ARM (64-bit MacOS)
-    v1.0.20240202
+    Chris Rorden's dcm2niiX version v1.0.20250506  (JP2:OpenJPEG) (JP-LS:CharLS) Clang12.0.0 ARM (64-bit MacOS)
+    v1.0.20250506
     ```
 
 - インストール後、以下のコマンドをターミナルにコピペし、.zprofileに設定を書き込みます。
