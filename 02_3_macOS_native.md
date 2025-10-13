@@ -76,7 +76,7 @@
 
     ```
     git --version
-    例: git version 2.39.5 (Apple Git-154)
+    例: git version 2.50.1 (Apple Git-155)
 
     ```
 
