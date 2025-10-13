@@ -275,3 +275,4 @@
     - Troubleshoot の画面で、 "Uninstall" をクリックします。
 
     <img src="img/docker-mac-25.png" >
+    <img src="img/docker-mac-25.svg" >
