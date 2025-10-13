@@ -126,12 +126,13 @@
     <img src="img/docker-mac-06.png" >
 
 - 同じ画面を下にスクロールし、 "Disk usage limit" を 128GB に設定します。（システムディスクの空き容量が大きい方は、もっと大きく設定しても大丈夫ですが、空き容量を超えないようにしてください）
+- 設定が終わったら、 "Apply & Restart" をクリックして、 Docker Desktop を再起動します。
+
+    <img src="img/docker-mac-07.png" >
 
 <a id="anchorH"></a>
 
 ## Dockerイメージのダウンロード
-
-    <img src="img/docker-mac-07.png" >
 
 - Dockerでは「コンテナ」を操作します。
 - このコンテナは、処理に必要なソフトなどがまとめて入っているものと考えてください。
