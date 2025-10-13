@@ -16,13 +16,13 @@ macOSで自身でセットアップするのに自信がない方は Dockerコ�
 - 02:解析環境のセットアップ
     - [Windows: Dockerのセットアップ](02_1_Windows_Docker)
     - [macOS: Dockerのセットアップ](02_2_macOS_Docker)
-    - [macOS: ネイティブ環境でのソフトウェアセットアップ](02_3_macOS_native)
-    - [Lin4Neuro Starter model](02_4_Lin4Neuro_Starter_model)
+    - [macOS: ネイティブ環境でのソフトウェアセットアップ](02_3_macOS_native) **現在準備中**
+    - [Lin4Neuro Starter model](02_4_Lin4Neuro_Starter_model) **現在準備中**
 
 - 03_チュートリアル用テキスト・データ配布リポジトリのセットアップ
-    - [2025年12月](03_1_202512)
-    - [2026年01月](03_2_202601)
-    - [2026年02月](03_3_202602)
+    - [2025年12月](03_1_202512) **現在準備中**
+    - [2026年01月](03_2_202601) **現在準備中**
+    - [2026年02月](03_3_202602) **現在準備中**
 
 - [04_Pumbleのセットアップ](04_Pumble)
 
@@ -34,7 +34,7 @@ macOSで自身でセットアップするのに自信がない方は Dockerコ�
 
 ### 2025年12月20日: 脳画像解析入門
 - 難易度：★☆☆☆☆〜★★☆☆☆
-- 主な使用ソフト: MRIcroGL, AlizaMS, pydicom, dcm2niix, heudiconv, Octave/Matlab
+- 主な使用ソフト: MRIcroGL, AlizaMS, pydicom, dcm2niix, FSL, Octave/Matlab
 - タイムテーブル
 
 | 時間 | 内容 | 担当 |
