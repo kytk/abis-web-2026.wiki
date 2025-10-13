@@ -216,8 +216,8 @@
 
     ```
     Compression will be faster with 'pigz' installed http://macappstore.org/pigz/
-    Chris Rorden's dcm2niiX version v1.0.20250506  (JP2:OpenJPEG) (JP-LS:CharLS) Clang12.0.0 ARM (64-bit MacOS)
-    v1.0.20250506
+    Chris Rorden's dcm2niiX version v1.0.20250505  (JP2:OpenJPEG) (JP-LS:CharLS) Clang12.0.0 ARM (64-bit MacOS)
+    v1.0.20250505
     ```
 
 - インストール後、以下のコマンドをターミナルにコピペし、.zprofileに設定を書き込みます。
@@ -239,8 +239,8 @@
 
     ```
     Compression will be faster with 'pigz' installed http://macappstore.org/pigz/
-    Chris Rorden's dcm2niiX version v1.0.20240202  (JP2:OpenJPEG) (JP-LS:CharLS) Clang12.0.0 ARM (64-bit MacOS)
-    v1.0.20240202
+    Chris Rorden's dcm2niiX version v1.0.20250505  (JP2:OpenJPEG) (JP-LS:CharLS) Clang12.0.0 ARM (64-bit MacOS)
+    v1.0.20250505
     ```
 
 - pigzをインストールすると圧縮がもっと早くなると書いてありますので、Homebrewからpigzをインストールします。
@@ -307,7 +307,7 @@
 
     ```
 
-- これでFSLが立ち上がればOKです。2024年12月14日現在、6.0.7.16になっているかと思います。
+- これでFSLが立ち上がればOKです。2025年10月13日現在、6.0.7.18になっているかと思います。
 
     <img src="img/fsl_6.0.7.15_macOS.png" width="25%">
 
@@ -423,103 +423,23 @@
 
 ----
 
-## NODDI toolbox【CPU共通スクリプト】
-
-### Matlab Runtime R2024b の入手
-
-- ターミナルに以下を入力し、Matlab Runtime R2024b を入手します。以下のスクリプトで、Intel mac, Apple Silicon毎のファイルを入手できます。
-
-    ```
-    cd ~/Downloads
-    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
-    if [ $cpu = 'Apple' ]; then
-      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
-      unzip MATLAB_Runtime_R2024b_Update_2_maca64.dmg.zip
-    else
-      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
-      unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
-    fi
-
-    ```
-
-- ダウンロードフォルダにある MATLAB_Runtime_R2024b_Update_2_mac?64.dmg をダブルクリックします。 "?" は Intel macでは "i" Apple siliconでは "a" となっています。
-
-- InstallForMacOSX をダブルクリックします。**インストール先はデフォルトの /Applications/MATLAB/MATLAB_Runtime/ のまま変更しないでください**。
-
-- ダブルクリックしてから実際にインストーラーが立ち上がるまで5-10分ほどかかります。辛抱強く待ってください。
-
-### Javaランタイムのインストール
-- Apple silicon の方はMatlab Runtime のインストール後に以下の画面が出ることがあります。
-
-    <img src="img/matlab_java_macOS_arm64.png" width="60%">
-
-- この場合は、画面にある "Javaランタイムをインストール" もしくは、 [こちらのリンク](https://jp.mathworks.com/support/requirements/apple-silicon.html?s_tid=pi_mri_macajre_R2024b_maca64) からAmazon Corretto 11 のインストーラーを入手し、Amazon Corretto 11 をインストールしてください。
-
-    <img src="img/amazon_corretto.png" width="60%">
-
-
-### /opt/standalone の準備
-
-- 以下で/opt/standalone を準備します。
-
-    ```
-    sudo mkdir -p /opt/standalone
-    sudo chown $USER /opt/standalone
-    ```
-
-### NODDI toolbox のインストール
-
-- 以下でNODDI toolboxをダウンロードし、/opt/standalone にインストールします。
-
-    ```
-    cd ~/Downloads
-    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
-    if [ $cpu = 'Apple' ]; then
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/NODDI_standalone_maca_R2024b.zip
-      unzip NODDI_standalone_maca_R2024b.zip -d /opt/standalone/
-    else
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/NODDI_standalone_maci_R2024b.zip
-      unzip NODDI_standalone_maci_R2024b.zip -d /opt/standalone/
-    fi
-    rm -rf /opt/standalone/__MACOSX
-    echo '-XX:ReservedCodeCacheSize=256m' > /opt/standalone/NODDI_standalone/NODDIGUITool.app/Contents/Resources/java.opts
-    echo >> ~/.zprofile
-    echo '# NODDI toolbox' >> ~/.zprofile
-    echo "alias noddi='/opt/standalone/NODDI_standalone/run_NODDIGUITool.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
-    
-    ```  
-
-### NODDI Toolbox の確認
-
-- ターミナルを一度終了し、再度立ち上げてから、以下で確認します。
-
-    ```
-    noddi
-    ```
-
-- 以下の画面が出ればOKです。なお、初回はしばらく時間がかかりますが、2回目以降は短時間で立ち上がるようになります。
-
-    <img src="img/noddi_toolbox_macOS.png" width="50%">
-
-----
-
-## FreeSurfer 【CPU共通】【バージョン7.4.1】
+## FreeSurfer 【CPU共通】【バージョン8.1.0】
 
 ### license.txt の入手
 - まだFreeSurferのライセンスをお持ちでない方は、https://surfer.nmr.mgh.harvard.edu/registration.html にアクセスし、必要事項を入力してください。license.txt を添付したメールがご自身のメールアドレスに送られてきますので、その license.txt を、ダウンロード フォルダにコピーしてください。
 
 ### FreeSurferのインストール
 
-- 以下でFreeSurfer 7.4.1のセットアップスクリプトを入手し、インストールを実行します。ダウンロードに2時間以上かかることもざらではありませんので、待ってください。
+- 以下でFreeSurfer 8.1.0のセットアップスクリプトを入手し、インストールを実行します。ダウンロードに5時間以上かかることもざらではありませんので、待ってください。
 
     ```
     cd ~/Downloads
-    curl -O https://gitlab.com/kytk/fs-scripts/-/raw/master/fs_setup_7.4.1_mac.sh
-    bash fs_setup_7.4.1_mac.sh
+    curl -O https://gitlab.com/kytk/fs-scripts/-/raw/master/fs_setup_8.1.0_mac.sh
+    bash fs_setup_8.1.0_mac.sh
 
     ```
 
-- チュートリアルで使うスクリプト集も手に入れます。ホームディレクトリの下に git フォルダを作成し、その下に入手します。2024年のチュートリアルで使った方も以下のコマンドでアップデートできるので実行してください。
+- チュートリアルで使うスクリプト集も手に入れます。ホームディレクトリの下に git フォルダを作成し、その下に入手します。2025年のチュートリアルで使った方も以下のコマンドでアップデートできるので実行してください。
 
     ```
     mkdir -p ~/git
@@ -581,25 +501,30 @@
 
 ----
 
-## SPM12 と CONN 22v2407 : **Matlab をお持ちの場合**
+## SPM25 と CONN 22v2407 : **Matlab をお持ちの場合**
 - SPM と CONN はMatlabを持っているか持っていないかでインストールの方法が変わります。Matlab をお持ちでない方は、次の "SPM と CONN: Matlab をお持ちでない場合" に従ってセットアップをしてください。なお、Matlab R2023b からApple silicon nativeでも動くようになりました。
 
 
-### SPM12のインストール
-- GitHub経由が便利です。
-- ホームディレクトリの下に spm12 をインストールすることとします。
-- Apple siliconにも対応できるようにメンテナンス版を入手します。
+### SPM25のインストール
+
+- 以下のスクリプトで、SPM25をセットアップします。最終的には、ホームディレクトリの下に spm/spm25 ができます。
 
     ```
-    cd #ホームディレクトリに移動します
-    git clone -b maint https://github.com/spm/spm12.git
-
+    cd ~/Downloads
+    curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_25.01.02.zip
+    mkdir -p spm25_tmp
+    unzip spm_25.01.02.zip -d spm25_tmp
+    mv spm spm25_tmp
+    mv spm spm25
+    mkdir -p ~/spm
+    cp -r spm25 ~/spm/
+    cd ~/Downloads
+    rm -rf spm25_tmp
     ```
 
+- この後、Matlabのパス設定で、/Users/ご自分のユーザ名/spm/spm25 を指定してください。
 
-- この後、Matlabのパス設定で、/Users/ご自分のユーザ名/spm12 を指定してください。
-
-### SPM12の確認
+### SPM25の確認
 - Matlab から
 
     ```
@@ -617,12 +542,14 @@
     ```
     cd ~/Downloads
     curl -O https://www.nitrc.org/frs/download.php/16713/conn22v2407.zip
-    mkdir conn22v2407
-    unzip conn22v2407.zip -d conn22v2407
-    cd conn22v2407
+    mkdir -p conn22v2407_tmp
+    unzip conn22v2407.zip -d conn22v2407_tmp
+    cd conn22v2407_tmp
     mv conn conn22v2407
     mkdir -p ~/conn
     cp -r conn22v2407 ~/conn/
+    cd ~/Downloads
+    rm -rf conn22v2407_tmp
 
     ```
 
@@ -638,7 +565,7 @@
 とタイプし、CONNが起動すればOKです。
 
 
-## SPM12 と CONN 22v2407 : **Matlab をお持ちでない場合**
+## SPM25 と CONN 22v2407 : **Matlab をお持ちでない場合**
 
 - チュートリアル用に SPM12 と CONN 22v2407 を Matlab がなくても動作するようにスタンドアロン版を作成しました。Intel macでもApple siliconでも動作します。以下に従ってセットアップを行ってください。
 
