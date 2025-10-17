@@ -283,8 +283,8 @@
 
 - 2025年1月より前に Docker Desktop をインストールされた方は、Apple に マルウェアとして誤認識されるという事態が発生します。その場合、以下のような画面が表示されます。
 
-    <img src="img/docker_malware_warning.png" width="60%">
-    <img src="img/docker_malware_warning2.png" >
+    <img src="img/docker_malware_warning.png" width="50%">
+    <img src="img/docker_malware_warning2.png" width="80%">
 
 - このような場合の対処法がいくつか紹介されているので、それらをご参考にして Docker Desktop の過去のバージョンを削除し、最新バージョンをインストールしてください。
 
