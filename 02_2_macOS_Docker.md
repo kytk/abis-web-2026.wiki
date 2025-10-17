@@ -280,3 +280,13 @@
     - Troubleshoot の画面で、 "Uninstall" をクリックします。
 
     <img src="img/docker-mac-25.svg" >
+
+- 2025年1月より前に Docker Desktop をインストールされた方は、Apple に マルウェアとして誤認識されるという事態が発生します。その場合、以下のような画面が表示されます。
+
+    <img src="img/docker_malware_warning.png">
+
+- このような場合の対処法がいくつか紹介されているので、それらをご参考にして Docker Desktop の過去のバージョンを削除し、最新バージョンをインストールしてください。
+
+    - [Docker Desktopがマルウェア扱いされてしまった時の対処](https://qiita.com/rena_n/items/f77a40bfd91872b68153)
+    - [Mac版Docker Desktopがマルウェア扱いされる場合の対処法](https://zenn.dev/persona/articles/d2a73584d85f73)
+
