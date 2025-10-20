@@ -9,16 +9,16 @@
 <a id="anchor0"></a>
 ## はじめに
 
-- **チュートリアルの準備には、約4-5時間必要となります。時間に十分に余裕をもって準備をされてください。特に、macOS native環境では、想定通りにうまくいかないことも十分考えられます。このため、早めの準備をお願いします。準備なしの参加はできません**。
+- **チュートリアルで使用するソフトウェアのダウンロードや設定には、４〜５時間かかる場合があります。その後、講座ごとの事前準備もありますので、時間に十分に余裕をもって作業を進めて下さい。特に、macOS native環境では、想定通りにうまくいかないことも十分 考えられます。このため、早めの準備をお願いします。なお、準備が終わった方にのみ当日のPumbleのリンクおよびZoomのリンクが表示されますので、必ず準備を行ってください。準備なしの参加はできません。**
 
-- 本セクションでは、macOS native 環境でのチュートリアルのセットアップ方法を記載します。Intel mac でも Apple silicon でも対応可能です。ただし、この方法でのセットアップのサポートは限られることをご了承ください(個人個人で環境がかなり異なるためです)。
+- 本セクションでは、macOS native 環境でのチュートリアルのセットアップ方法を記載します。Apple silicon でも Intel mac でも対応可能です。ただし、この方法でのセットアップのサポートは限られることをご了承ください(個人個人で環境がかなり異なるためです)。
 
 
 <a id="anchor1"></a>
 ## 前提条件
 
-- CPUは Intel でも Apple silicon でも問いません。CPUによって対応が異なる場合にはそのように記しますので、ご自身の環境にあわせて対応してください。
-- OSですが、macOS 15 (Sequoia) までしか対応しておりません。FreeSurferはまだ macOS 26 には対応しておりませんのでご注意ください。macOS 26 の方は、Docker Desktopを使った Lin4Neuro で受講してください。
+- CPUは Apple silicon でも Intel でも問いません。CPUによって対応が異なる場合にはそのように記しますので、ご自身の環境にあわせて対応してください。
+- OSですが、 **macOS 15 (Sequoia) までしか対応しておりません。FreeSurferはまだ macOS 26 には対応しておりません**のでご注意ください。macOS 26 の方は、Docker Desktopを使った Lin4Neuro で受講してください。
 - ターミナルはデフォルトの zsh を使用します。bashの方は、.zprofileに記載する内容を.bash_profileに記載すると読み替えてください。
 
 
@@ -220,12 +220,29 @@
     v1.0.20250505
     ```
 
-- インストール後、以下のコマンドをターミナルにコピペし、.zprofileに設定を書き込みます。
+- インストール後、以下のコマンドをターミナルにコピペし、.zprofile または .bash_profile に設定を書き込みます。
 
     ```
-    echo '' >> ~/.zprofile
-    echo '#dcm2niix' >> ~/.zprofile
-    echo 'PATH=/Applications/dcm2niix:$PATH' >> ~/.zprofile
+    case "$SHELL" in
+      */bash)
+        CONFIG_FILE="$HOME/.bash_profile"
+        echo '' >> "$CONFIG_FILE"
+        echo '#dcm2niix' >> "$CONFIG_FILE"
+        echo 'PATH=/Applications/dcm2niix:$PATH' >> "$CONFIG_FILE"
+        echo "$CONFIG_FILE に dcm2niix の設定を追加しました"
+        ;;
+      */zsh)
+        CONFIG_FILE="$HOME/.zprofile"
+        echo '' >> "$CONFIG_FILE"
+        echo '#dcm2niix' >> "$CONFIG_FILE"
+        echo 'PATH=/Applications/dcm2niix:$PATH' >> "$CONFIG_FILE"
+        echo "$CONFIG_FILE に dcm2niix の設定を追加しました"
+        ;;
+      *)
+        echo "エラー: bash/zsh のみ対応しています（現在のシェル: $SHELL）" >&2
+        exit 1
+        ;;
+    esac
 
     ```
 
@@ -235,7 +252,7 @@
 
     ```
 
-- こうなればOKです。
+- このような感じになればOKです。
 
     ```
     Compression will be faster with 'pigz' installed http://macappstore.org/pigz/
@@ -285,18 +302,12 @@
 
     ```
     cd ~/Downloads
-    curl -O https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/releases/fslinstaller.py
-    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
-    if [ $cpu = 'Apple' ]; then
-      sudo /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5 \
-        --miniconda https://anaconda.org/conda-forge/micromamba/2.0.5/download/osx-arm64/micromamba-2.0.5-0.tar.bz2
-    else
-      /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5
-    fi
+    curl -O https://git.fmrib.ox.ac.uk/fsl/conda/installer/-/raw/main/fsl/installer/fslinstaller.py
+    /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5
 
     ```
 
-- インストール完了後、FSLの設定は .zprofile に記載されます。これが終わったら一度ログアウトし、再びログインします。
+- インストール完了後、FSLの設定は .zprofile もしくは .bash_profile に記載されます。これが終わったら一度ログアウトし、再びログインします。
 
 
 ### FSLの確認
@@ -336,7 +347,7 @@
 
     ```
 
-- こうすると、以下のように表示されます。
+- こうすると、以下のように表示されます。bash の方は .zprofile が .bash_profile として表示されます。
 
     ```
     PATH for kn-scripts was added to /Users/ユーザ名/.zprofile
@@ -391,22 +402,38 @@
 
     ```
     cd ~/Downloads
-    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
-    if [ $cpu = 'Apple' ]; then
+    arch=$(uname -m)
+    if [ $arch = 'arm64' ]; then
       curl -O -C - https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_arm64.zip
       unzip ANTS_arm64.zip -d ~/
     else
       curl -O -C - https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_maci64.zip
       unzip ANTS_maci64.zip -d ~/
     fi
-    if ! grep -q '$HOME/ANTS/install/bin' ~/.zprofile; then
-      echo  >> ~/.zprofile
-      echo '# ANTs' >> ~/.zprofile
-      echo 'export ANTSPATH=$HOME/ANTS/install/bin' >> ~/.zprofile
-      echo 'export PATH=$PATH:$ANTSPATH' >> ~/.zprofile
-      echo  >> ~/.zprofile
-    fi
 
+    case "$SHELL" in
+      */bash)
+        CONFIG_FILE="$HOME/.bash_profile"
+        ;;
+      */zsh)
+        CONFIG_FILE="$HOME/.zprofile"
+        ;;
+      *)
+        echo "エラー: bash/zsh のみ対応しています（現在のシェル: $SHELL）" >&2
+        exit 1
+        ;;
+    esac
+    
+    if ! grep -q '$HOME/ANTS/install/bin' "$CONFIG_FILE"; then
+      echo  >> "$CONFIG_FILE"
+      echo '# ANTs' >> "$CONFIG_FILE"
+      echo 'export ANTSPATH=$HOME/ANTS/install/bin' >> "$CONFIG_FILE"
+      echo 'export PATH=$PATH:$ANTSPATH' >> "$CONFIG_FILE"
+      echo  >> "$CONFIG_FILE"
+      echo "$CONFIG_FILE に ANTs の設定を追加しました"
+    else
+      echo "$CONFIG_FILE には既に ANTs の設定が存在します"
+    fi
     ```
 
 ### ANTsの確認
@@ -426,11 +453,38 @@
 ## FreeSurfer 【CPU共通】【バージョン8.1.0】
 
 ### license.txt の入手
+
 - まだFreeSurferのライセンスをお持ちでない方は、https://surfer.nmr.mgh.harvard.edu/registration.html にアクセスし、必要事項を入力してください。license.txt を添付したメールがご自身のメールアドレスに送られてきますので、その license.txt を、ダウンロード フォルダにコピーしてください。
+
+### FreeSurferインストールファイルのダウンロード
+
+- FreeSurferのインストールファイルは 10GB あり、アメリカの本家のサイトからのダウンロードは8時間程度かかります。このため、Google Drive経由でダウンロードできるようにしました。以下を実行してください。次のインストールスクリプトのために、FreeSurferのインストールファイルは、ダウンロードの下になければいけません。もし、すでにダウンロードされているようでしたら、次のインストールに進んでください。
+
+    ```
+    fs8_arm64_gdid="1efZ5axKNgCsgGibphGE-uYHgvfXkpca7"
+    fs8_amd64_gdid="GoogleドライブのファイルID"
+    fs8_arm64_fname="freesurfer-macOS-darwin_arm64-8.1.0.pkg"
+    fs8_amd64_fname="freesurfer-macOS-darwin_x86_64-8.1.0.pkg"
+    
+    cd ~/Downloads || exit 1
+    
+    arch=$(uname -m)
+    
+    if [ "$arch" = "arm64" ]; then
+      gdid=${fs8_arm64_gdid}
+      fname=${fs8_arm64_fname}
+    else
+      gdid=${fs8_amd64_gdid}
+      fname=${fs8_amd64_fname}
+    fi
+    
+    curl -L "https://drive.usercontent.google.com/download?id={${gdid}}&confirm=xxx" -o "${fname}"
+    ```
+
 
 ### FreeSurferのインストール
 
-- 以下でFreeSurfer 8.1.0のセットアップスクリプトを入手し、インストールを実行します。ダウンロードに5時間以上かかることもざらではありませんので、待ってください。
+- 以下でFreeSurfer 8.1.0のインストールを実行します。
 
     ```
     cd ~/Downloads
@@ -461,7 +515,7 @@
 
     ```
 
-- こうすると、以下のように表示されます。
+- こうすると、以下のように表示されます。bash の方は .bash_profile として表示されます。
 
     ```
     PATH for fs-scripts was added to /Users/ユーザ名/.zprofile
@@ -512,14 +566,8 @@
     ```
     cd ~/Downloads
     curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_25.01.02.zip
-    mkdir -p spm25_tmp
-    unzip spm_25.01.02.zip -d spm25_tmp
-    mv spm spm25_tmp
-    mv spm spm25
-    mkdir -p ~/spm
-    cp -r spm25 ~/spm/
-    cd ~/Downloads
-    rm -rf spm25_tmp
+    mkdir -p ~/spm/spm25
+    unzip spm_25.01.02.zip -d ~/spm/spm25
     ```
 
 - この後、Matlabのパス設定で、/Users/ご自分のユーザ名/spm/spm25 を指定してください。
@@ -531,7 +579,7 @@
     spm
     ```
 
-とタイプし、SPMが起動すればOKです。
+とタイプし、SPM25が起動すればOKです。
 
 ### CONN 22v2407 のインストール
 
@@ -542,14 +590,8 @@
     ```
     cd ~/Downloads
     curl -O https://www.nitrc.org/frs/download.php/16713/conn22v2407.zip
-    mkdir -p conn22v2407_tmp
-    unzip conn22v2407.zip -d conn22v2407_tmp
-    cd conn22v2407_tmp
-    mv conn conn22v2407
-    mkdir -p ~/conn
-    cp -r conn22v2407 ~/conn/
-    cd ~/Downloads
-    rm -rf conn22v2407_tmp
+    mkdir -p ~/conn/conn22v2407
+    unzip conn22v2407.zip -d ~/conn/conn22v2407
 
     ```
 
@@ -567,28 +609,33 @@
 
 ## SPM25 と CONN 22v2407 : **Matlab をお持ちでない場合**
 
-- チュートリアル用に SPM12 と CONN 22v2407 を Matlab がなくても動作するようにスタンドアロン版を作成しました。Intel macでもApple siliconでも動作します。以下に従ってセットアップを行ってください。
+- チュートリアル用に SPM25 と CONN 22v2407 を Matlab がなくても動作するようにスタンドアロン版を作成しました。Intel macでもApple siliconでも動作します。以下に従ってセットアップを行ってください。
 
 ### Matlab Runtime R2024b の入手
 
-- ターミナルに以下を入力し、Matlab Runtime R2024b を入手します。Intel Mac, Apple silicon ともに共通です。なお、上記でNODDI toolboxのインストールの際にインストールしていたら、同じものなので再度のインストールは不要です。次に進んでください。
+- ターミナルに以下を入力し、Matlab Runtime R2024b を入手します。
 
     ```
-    cd ~/Downloads
-    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
-    if [ $cpu = 'Apple' ]; then
-      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
-      unzip MATLAB_Runtime_R2024b_Update_2_maca64.dmg.zip
+    cd /Applications
+    arch=$(uname -m)
+    if [ ${arch}=='arm64' ]; then
+      curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_standalone_25.01.02_macOS_Apple_Silicon.zip
+      unzip spm_standalone_25.01.02_macOS_Apple_Silicon.zip 
     else
-      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
-      unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
+      curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_standalone_25.01.02_macOS_Intel.zip
+      unzip spm_standalone_25.01.02_macOS_Intel.zip
     fi
-
+ 
     ```
 
-- ダウンロードフォルダにある MATLAB_Runtime_R2024b_Update_2_mac{a,i}64.dmg をダブルクリックします。
+- ターミナルから以下のようにタイプします。
 
-- InstallForMacOSX をダブルクリックします。**インストール先はデフォルトのまま変更しないでください**。ダブルクリックしてから実際にインストーラーが立ち上がるまで5-10分ほどかかります。辛抱強く待ってください。
+    ```
+    open /Applications/runtime_installer
+    ```
+
+- そうすると、 `Runtime_R2024b_for_spm_standalone_25.01.02` のアイコンが出てきます。こちらをダブルクリックしてインストールしてください。パスはデフォルトのまま変えないでください。
+
 
 ### Javaランタイムのインストール
 
@@ -600,32 +647,38 @@
 
     <img src="img/amazon_corretto.png" width="60%">
 
-### SPM12 standalone のインストール
 
-- 以下のスクリプトをターミナルにコピペすることで /opt/standalone の下にインストールします。
+### ターミナルから起動するための設定
+
+- 以下をターミナルにコピペします。
 
     ```
-    sudo mkdir -p /opt/standalone
-    sudo chown $USER /opt/standalone
-    cd ~/Downloads
-    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
-    if [ $cpu = 'Apple' ]; then
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/spm12_standalone_maca_R2024b.zip
-      unzip spm12_standalone_maca_R2024b.zip -d /opt/standalone/
+    case "$SHELL" in
+      */bash)
+        CONFIG_FILE="$HOME/.bash_profile"
+        ;;
+      */zsh)
+        CONFIG_FILE="$HOME/.zprofile"
+        ;;
+      *)
+        echo "エラー: bash または zsh のみ対応しています（現在のシェル: $SHELL）" >&2
+        exit 1
+        ;;
+    esac
+    
+    if ! grep -q 'Alias for SPM25' "$CONFIG_FILE"; then
+      echo "" >> "$CONFIG_FILE"
+      echo "# Alias for SPM25" >> "$CONFIG_FILE"
+      echo "alias spm25='/Applications/spm_standalone/run_spm25.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> "$CONFIG_FILE"
     else
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/spm12_standalone_maci_R2024b.zip
-      unzip spm12_standalone_maci_R2024b.zip -d /opt/standalone/
+      echo "$CONFIG_FILE にはすでに SPM25 の設定が存在します"
     fi
-    echo '-XX:ReservedCodeCacheSize=256m' > /opt/standalone/spm12_standalone/spm12.app/Contents/Resources/java.opts
-    echo >> ~/.zprofile
-    echo "# Alias for SPM12" >> ~/.zprofile
-    echo "alias spm='/opt/standalone/spm12_standalone/run_spm12.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
-
     ```
+
 
 - 一度ターミナルを閉じます。
 
-### SPM12 standalone の確認
+### SPM25 standalone の確認
 
 - ターミナルを起動した後、 `spm` と入力すればSPMが起動します。ただ、初回は起動するまでに数分時間がかかるため、焦らずにお待ちください。
 
