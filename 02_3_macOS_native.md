@@ -174,23 +174,22 @@
 
 ## dcm2niix 【CPU共通】【バージョン v1.0.20250506】
 ### dcm2niix のインストール
-- 最新版のdcm2iix は以下のリンクから入手できます。
-    - https://github.com/rordenlab/dcm2niix/releases/download/v1.0.20250506/dcm2niix_mac.zip
 
-- Safariでダウンロードするとzipは既に展開されるかもしれません。ターミナルから以下のようにしてください。
+- ターミナルに以下をコピペしてください。
 
     ```
     cd ~/Downloads
-    [[ -e dcm2niix_mac.zip ]] && unzip dcm2niix_mac.zip
-    [[ -d /Applications/dcm2niix ]] || mkdir /Applications/dcm2niix
-    cp dcm2niix /Applications/dcm2niix/
+    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/dcm2niix_setup_mac_abis.sh
+    bash dcm2niix_setup_mac_abis.sh
+
     ```
 
 
 ### dcm2niix の確認
-- 以下を実行します。
+- ターミナルを一度終了し、改めて、起動し、以下を実行します。
+
     ```
-    /Applications/dcm2niix/dcm2niix --version
+    dcm2niix --version
 
     ```
 
@@ -204,8 +203,9 @@
 
 
 - 改めて、以下を実行します。
+
     ```
-    /Applications/dcm2niix/dcm2niix --version
+    dcm2niix --version
 
     ```
 
@@ -213,46 +213,6 @@
 
     <img src="img/dcm2niix_3.png" width="25%">
 
-
-    ```
-    Compression will be faster with 'pigz' installed http://macappstore.org/pigz/
-    Chris Rorden's dcm2niiX version v1.0.20250505  (JP2:OpenJPEG) (JP-LS:CharLS) Clang12.0.0 ARM (64-bit MacOS)
-    v1.0.20250505
-    ```
-
-- インストール後、以下のコマンドをターミナルにコピペし、.zprofile または .bash_profile に設定を書き込みます。
-
-    ```
-    case "$SHELL" in
-      */bash)
-        CONFIG_FILE="$HOME/.bash_profile"
-        echo '' >> "$CONFIG_FILE"
-        echo '#dcm2niix' >> "$CONFIG_FILE"
-        echo 'PATH=/Applications/dcm2niix:$PATH' >> "$CONFIG_FILE"
-        echo "$CONFIG_FILE に dcm2niix の設定を追加しました"
-        ;;
-      */zsh)
-        CONFIG_FILE="$HOME/.zprofile"
-        echo '' >> "$CONFIG_FILE"
-        echo '#dcm2niix' >> "$CONFIG_FILE"
-        echo 'PATH=/Applications/dcm2niix:$PATH' >> "$CONFIG_FILE"
-        echo "$CONFIG_FILE に dcm2niix の設定を追加しました"
-        ;;
-      *)
-        echo "エラー: bash/zsh のみ対応しています（現在のシェル: $SHELL）" >&2
-        exit 1
-        ;;
-    esac
-
-    ```
-
-- ターミナルを一度閉じ、新たにターミナルを開いた後、以下を実行してください。
-    ```
-    dcm2niix --version
-
-    ```
-
-- このような感じになればOKです。
 
     ```
     Compression will be faster with 'pigz' installed http://macappstore.org/pigz/
@@ -462,8 +422,8 @@
 
     ```
     cd ~/Downloads
-    curl -L -O https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/fs_setup_8.1.0_mac_abis.sh
-    bash fs_setup_8.1.0_mac_abis.sh
+    curl -L -O https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/fs_8.1.0_setup_mac_abis.sh
+    bash fs_8.1.0_setup_mac_abis.sh
 
     ```
 
