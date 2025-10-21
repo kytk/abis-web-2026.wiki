@@ -456,40 +456,14 @@
 
 - まだFreeSurferのライセンスをお持ちでない方は、https://surfer.nmr.mgh.harvard.edu/registration.html にアクセスし、必要事項を入力してください。license.txt を添付したメールがご自身のメールアドレスに送られてきますので、その license.txt を、ダウンロード フォルダにコピーしてください。
 
-### FreeSurferインストールファイルのダウンロード
+### FreeSurfer のダウンロードとインストール
 
-- FreeSurferのインストールファイルは 10GB あり、アメリカの本家のサイトからのダウンロードは8時間程度かかります。このため、Google Drive経由でダウンロードできるようにしました。以下を実行してください。次のインストールスクリプトのために、FreeSurferのインストールファイルは、ダウンロードの下になければいけません。もし、すでにダウンロードされているようでしたら、次のインストールに進んでください。
-
-    ```
-    fs8_arm64_gdid="1efZ5axKNgCsgGibphGE-uYHgvfXkpca7"
-    fs8_amd64_gdid="1eV0GG_in3orQ6vqX_wekNFQ7P_HK7MIo"
-    fs8_arm64_fname="freesurfer-macOS-darwin_arm64-8.1.0.pkg"
-    fs8_amd64_fname="freesurfer-macOS-darwin_x86_64-8.1.0.pkg"
-    
-    cd ~/Downloads || exit 1
-    
-    arch=$(uname -m)
-    
-    if [ "$arch" = "arm64" ]; then
-      gdid=${fs8_arm64_gdid}
-      fname=${fs8_arm64_fname}
-    else
-      gdid=${fs8_amd64_gdid}
-      fname=${fs8_amd64_fname}
-    fi
-    
-    curl -L "https://drive.usercontent.google.com/download?id={${gdid}}&confirm=xxx" -o "${fname}"
-    ```
-
-
-### FreeSurferのインストール
-
-- 以下でFreeSurfer 8.1.0のインストールを実行します。
+- FreeSurferのインストールファイルは 10GB あり、アメリカの本家のサイトからのダウンロードは8時間程度かかります。このため、Google Drive経由でダウンロードできるようにしました。以下を実行してください。ダウンロードとインストールを実行します。
 
     ```
     cd ~/Downloads
-    curl -O https://gitlab.com/kytk/fs-scripts/-/raw/master/fs_setup_8.1.0_mac.sh
-    bash fs_setup_8.1.0_mac.sh
+    curl -L -O https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/fs_setup_8.1.0_mac_abis.sh
+    bash fs_setup_8.1.0_mac_abis.sh
 
     ```
 
