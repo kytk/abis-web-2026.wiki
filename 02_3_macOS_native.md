@@ -303,7 +303,7 @@
     ```
     cd ~/Downloads
     curl -O https://git.fmrib.ox.ac.uk/fsl/conda/installer/-/raw/main/fsl/installer/fslinstaller.py
-    /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5
+    /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 10
 
     ```
 
