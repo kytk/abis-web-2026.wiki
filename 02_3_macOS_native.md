@@ -462,7 +462,7 @@
 
     ```
     fs8_arm64_gdid="1efZ5axKNgCsgGibphGE-uYHgvfXkpca7"
-    fs8_amd64_gdid="GoogleドライブのファイルID"
+    fs8_amd64_gdid="1eV0GG_in3orQ6vqX_wekNFQ7P_HK7MIo"
     fs8_arm64_fname="freesurfer-macOS-darwin_arm64-8.1.0.pkg"
     fs8_amd64_fname="freesurfer-macOS-darwin_x86_64-8.1.0.pkg"
     
