@@ -362,38 +362,9 @@
 
     ```
     cd ~/Downloads
-    arch=$(uname -m)
-    if [ $arch = 'arm64' ]; then
-      curl -O -C - https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_arm64.zip
-      unzip ANTS_arm64.zip -d ~/
-    else
-      curl -O -C - https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_maci64.zip
-      unzip ANTS_maci64.zip -d ~/
-    fi
+    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/ants_setup_mac_abis.sh
+    bash ants_setup_mac_abis.sh
 
-    case "$SHELL" in
-      */bash)
-        CONFIG_FILE="$HOME/.bash_profile"
-        ;;
-      */zsh)
-        CONFIG_FILE="$HOME/.zprofile"
-        ;;
-      *)
-        echo "エラー: bash/zsh のみ対応しています（現在のシェル: $SHELL）" >&2
-        exit 1
-        ;;
-    esac
-    
-    if ! grep -q '$HOME/ANTS/install/bin' "$CONFIG_FILE"; then
-      echo  >> "$CONFIG_FILE"
-      echo '# ANTs' >> "$CONFIG_FILE"
-      echo 'export ANTSPATH=$HOME/ANTS/install/bin' >> "$CONFIG_FILE"
-      echo 'export PATH=$PATH:$ANTSPATH' >> "$CONFIG_FILE"
-      echo  >> "$CONFIG_FILE"
-      echo "$CONFIG_FILE に ANTs の設定を追加しました"
-    else
-      echo "$CONFIG_FILE には既に ANTs の設定が存在します"
-    fi
     ```
 
 ### ANTsの確認
