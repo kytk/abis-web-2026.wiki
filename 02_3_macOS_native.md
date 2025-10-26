@@ -511,14 +511,13 @@
 
 とタイプし、CONNが起動すればOKです。
 
-
 ## SPM25 と CONN 22v2407 : **Matlab をお持ちでない場合**
 
-- チュートリアル用に SPM25 と CONN 22v2407 を Matlab がなくても動作するようにスタンドアロン版を作成しました。Intel macでもApple siliconでも動作します。以下に従ってセットアップを行ってください。
+- SPM25は本家からApple SiliconとIntel mac用にそれぞれ動作するスタンドアロン版が公開されていますので、そちらを使用します。
 
-### Matlab Runtime R2024b の入手
+### SPM25 standalone のインストール
 
-- ターミナルに以下を入力し、Matlab Runtime R2024b を入手します。
+- ターミナルに以下を入力し、SPM25 standalone を入手します。他のバージョンとの共存のために、フォルダ名をデフォルトの spm_standalone から spm25_standalone と変更しています。
 
     ```
     cd /Applications
@@ -526,32 +525,22 @@
     if [ ${arch}=='arm64' ]; then
       curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_standalone_25.01.02_macOS_Apple_Silicon.zip
       unzip spm_standalone_25.01.02_macOS_Apple_Silicon.zip 
+      mv spm_standalone spm25_standalone
     else
       curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_standalone_25.01.02_macOS_Intel.zip
       unzip spm_standalone_25.01.02_macOS_Intel.zip
+      mv spm_standalone spm25_standalone
     fi
  
     ```
 
-- ターミナルから以下のようにタイプします。
+- 次に、SPM用のMatlab Runtimeのインストーラーを以下で起動します。
 
     ```
-    open /Applications/runtime_installer
+    open /Applications/runtime_installer/
     ```
 
 - そうすると、 `Runtime_R2024b_for_spm_standalone_25.01.02` のアイコンが出てきます。こちらをダブルクリックしてインストールしてください。パスはデフォルトのまま変えないでください。
-
-
-### Javaランタイムのインストール
-
-- Apple silicon の方はMatlab Runtime のインストール後に以下の画面が出ることがあります。
-
-    <img src="img/matlab_java_macOS_arm64.png" width="60%">
-
-- この場合は、画面にある "Javaランタイムをインストール" もしくは、 [こちらのリンク](https://jp.mathworks.com/support/requirements/apple-silicon.html?s_tid=pi_mri_macajre_R2024b_maca64) からAmazon Corretto 11 のインストーラーを入手し、Amazon Corretto 11 をインストールしてください。
-
-    <img src="img/amazon_corretto.png" width="60%">
-
 
 ### ターミナルから起動するための設定
 
@@ -574,7 +563,7 @@
     if ! grep -q 'Alias for SPM25' "$CONFIG_FILE"; then
       echo "" >> "$CONFIG_FILE"
       echo "# Alias for SPM25" >> "$CONFIG_FILE"
-      echo "alias spm25='/Applications/spm_standalone/run_spm25.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> "$CONFIG_FILE"
+      echo "alias spm25='/Applications/spm25_standalone/run_spm25.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> "$CONFIG_FILE"
     else
       echo "$CONFIG_FILE にはすでに SPM25 の設定が存在します"
     fi
