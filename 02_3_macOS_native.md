@@ -71,12 +71,14 @@
 
     ```
 
+- "xcode-select: note: Command line tools are already installed." と表示されたらすでにインストールされています。
+
 ### gitの確認
 - ターミナルから以下をタイプしていただき、バージョンが出力されれば大丈夫です。
 
     ```
     git --version
-    例: git version 2.50.1 (Apple Git-155)
+    # 例: git version 2.50.1 (Apple Git-155)
 
     ```
 
