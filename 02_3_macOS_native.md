@@ -145,6 +145,7 @@ if ! grep -q 'brew shellenv' "$CONFIG_FILE" 2>/dev/null; then
     echo >> "$CONFIG_FILE"
     echo 'eval "$(/usr/local/bin/brew shellenv)"' >> "$CONFIG_FILE"
     eval "$(/usr/local/bin/brew shellenv)"
+  fi
 fi
 
 ```
