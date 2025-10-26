@@ -224,6 +224,8 @@ source ~/.zprofile
     ```
 ### MRIcroGLの確認
 - アプリケーションからMRIcroGLを実行し、起動すればOKです。
+- また、ターミナルを新たに立ち上げ、 `MRIcroGL &` とタイプすると、ターミナルから MRIcroGL を起動することができます。
+
 
 ----
 
