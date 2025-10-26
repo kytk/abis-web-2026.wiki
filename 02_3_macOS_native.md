@@ -531,17 +531,6 @@
       unzip spm_standalone_25.01.02_macOS_Intel.zip
       mv spm_standalone /Applications/spm25_standalone
     fi
-    open ~/Downloads/runtime_installer/
- 
-    ```
-
--  `Runtime_R2024b_for_spm_standalone_25.01.02` のアイコンが出てきます。こちらをダブルクリックしてインストールしてください。パスはデフォルトのまま変えないでください。インストールが終わると、"このインストールではさらに設定が必要です。環境変数 DYLD_LIRARY_PATH に以下を追加します" と表示されますが、これはしなくて大丈夫です。
-
-### ターミナルから起動するための設定
-
-- 以下をターミナルにコピペします。
-
-    ```
     case "$SHELL" in
       */bash)
         CONFIG_FILE="$HOME/.bash_profile"
@@ -562,6 +551,17 @@
     else
       echo "$CONFIG_FILE にはすでに SPM25 の設定が存在します"
     fi
+    open ~/Downloads/runtime_installer/
+ 
+    ```
+
+-  `Runtime_R2024b_for_spm_standalone_25.01.02` のアイコンが出てきます。こちらをダブルクリックしてインストールしてください。パスはデフォルトのまま変えないでください。インストールが終わると、"このインストールではさらに設定が必要です。環境変数 DYLD_LIRARY_PATH に以下を追加します" と表示されますが、これはしなくて大丈夫です。
+
+### ターミナルから起動するための設定
+
+- 以下をターミナルにコピペします。
+
+    ```
     ```
 
 
@@ -569,37 +569,53 @@
 
 ### SPM25 standalone の確認
 
-- ターミナルを起動した後、 `spm` と入力すればSPMが起動します。ただ、初回は起動するまでに数分時間がかかるため、焦らずにお待ちください。
+- ターミナルを起動した後、 `spm25` と入力すればSPMが起動します。ただ、初回は起動するまでに数分時間がかかるため、焦らずにお待ちください。
 
 
     ```
-    spm
+    spm25
     ```
 
 ### CONN 22v2407 standalone のインストール
 
-- 以下のスクリプトをターミナルにコピペすることで /opt/standalone の下にインストールします。
+- 注意: 2025年2月のABiSチュートリアルに参加された方は、/opt/standalone/の下にconn22v2407が入っています。こちらをそのまま使っていただいても問題ありません。その場合、以下の作業はしないでください。
+- 以下のスクリプトをターミナルにコピペすることで /Applications の下に conn22v2407 をインストールします。
 
     ```
-    sudo mkdir -p /opt/standalone
-    sudo chown $USER /opt/standalone
     cd ~/Downloads
-    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
-    if [ $cpu = 'Apple' ]; then
+    arch=$(uname -m)
+    if [ $arch = 'arm64' ]; then
       curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_standalone_maca_R2024b.zip
-      unzip conn22v2407_standalone_maca_R2024b.zip -d /opt/standalone
+      unzip conn22v2407_standalone_maca_R2024b.zip
+      mv conn22v2407_standalone /Applications/
     else
       curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_standalone_maci_R2024b.zip
-      unzip conn22v2407_standalone_maci_R2024b.zip -d /opt/standalone
+      unzip conn22v2407_standalone_maci_R2024b.zip
+      mv conn22v2407_standalone /Applications/
     fi
-    echo '-XX:ReservedCodeCacheSize=256m' > /opt/standalone/conn22v2407_standalone/conn.app/Contents/Resources/java.opts
-    echo >> ~/.zprofile
-    echo "# Alias for CONN 22v2407" >> ~/.zprofile
-    echo "alias conn='/opt/standalone/conn22v2407_standalone/run_conn.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
+    echo '-XX:ReservedCodeCacheSize=256m' > /Applications/conn22v2407_standalone/conn.app/Contents/Resources/java.opts
 
+    case "$SHELL" in
+      */bash)
+        CONFIG_FILE="$HOME/.bash_profile"
+        ;;
+      */zsh)
+        CONFIG_FILE="$HOME/.zprofile"
+        ;;
+      *)
+        echo "エラー: bash または zsh のみ対応しています（現在のシェル: $SHELL）" >&2
+        exit 1
+        ;;
+    esac
+    
+    if ! grep -q 'Alias for CONN 22v2407' "$CONFIG_FILE"; then
+      echo "" >> "$CONFIG_FILE"
+      echo "# Alias for CONN 22v2407" >> "$CONFIG_FILE"
+      echo "alias conn='/Applications/conn22v2407_standalone/run_conn.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> "$CONFIG_FILE"
+    else
+      echo "$CONFIG_FILE にはすでに CONN 22v2407 の設定が存在します"
+    fi
     ```
-
-- ターミナルを一度終了します。
 
 #### CONN 22v2407 standalone の確認
 
@@ -611,8 +627,8 @@
 
 ----
 
-## abis-2025 の入手
-- 以上で、ソフトウェアの準備は完了です。続いて、abis-2025 の入手に進んでください。
+## abis-2026 の入手
+- 以上で、ソフトウェアの準備は完了です。続いて、abis-2026 の入手に進んでください。
 
 ----
 
