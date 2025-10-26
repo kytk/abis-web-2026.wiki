@@ -520,16 +520,16 @@
 - ターミナルに以下を入力し、SPM25 standalone を入手します。他のバージョンとの共存のために、フォルダ名をデフォルトの spm_standalone から spm25_standalone と変更しています。
 
     ```
-    cd /Applications
+    cd ~/Downloads
     arch=$(uname -m)
     if [ ${arch}=='arm64' ]; then
       curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_standalone_25.01.02_macOS_Apple_Silicon.zip
       unzip spm_standalone_25.01.02_macOS_Apple_Silicon.zip 
-      mv spm_standalone spm25_standalone
+      mv spm_standalone /Applications/spm25_standalone
     else
       curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_standalone_25.01.02_macOS_Intel.zip
       unzip spm_standalone_25.01.02_macOS_Intel.zip
-      mv spm_standalone spm25_standalone
+      mv spm_standalone /Applications/spm25_standalone
     fi
  
     ```
@@ -537,7 +537,7 @@
 - 次に、SPM用のMatlab Runtimeのインストーラーを以下で起動します。
 
     ```
-    open /Applications/runtime_installer/
+    open ~/Downloads/runtime_installer/
     ```
 
 - そうすると、 `Runtime_R2024b_for_spm_standalone_25.01.02` のアイコンが出てきます。こちらをダブルクリックしてインストールしてください。パスはデフォルトのまま変えないでください。
