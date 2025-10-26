@@ -118,19 +118,36 @@ source ~/.zprofile
 
     ```
 
-- 最後にターミナルに `Next steps:` という表示が出てくるはずです。そこにある3行をターミナルにコピペしてください。(個人によってコマンドが変わるのでここには記載しません)
+- 最後にターミナルに `Next steps:` という表示が出てくるはずです。そこにある3行をターミナルにコピペしてください。Apple silicon か Intel macかによって変わります。以下をコピーしてもらってもかまいません。
 
-    - なお、以下の場合は、何もしなくて大丈夫です。
 
-        ```
-        ==> Next steps:
-        - Run brew help to get started
-        - Further documentation:
-            https://docs.brew.sh
-        ```
+```
+case "$SHELL" in
+  */bash)
+    CONFIG_FILE="$HOME/.bash_profile"
+    ;;
+  */zsh)
+    CONFIG_FILE="$HOME/.zprofile"
+    ;;
+  *)
+    echo "エラー: bash/zsh のみ対応しています（現在のシェル: $SHELL）" >&2
+    exit 1
+    ;;
+esac
 
-- その後、ターミナルを一度閉じ、再度起動してください。
+if ! grep -q 'brew shellenv' "$CONFIG_FILE" 2>/dev/null; then
+  arch=$(uname -m)
+  if [ $arch = "arm64" ]; then
+    echo >> "$CONFIG_FILE"
+    echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> "$CONFIG_FILE"
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  else
+    echo >> "$CONFIG_FILE"
+    echo 'eval "$(/usr/local/bin/brew shellenv)"' >> "$CONFIG_FILE"
+    eval "$(/usr/local/bin/brew shellenv)"
+fi
 
+```
 
 - すでにHomebrewをインストールされている方は以下によってアップデートしてください。
 
