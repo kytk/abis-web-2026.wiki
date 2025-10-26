@@ -146,8 +146,14 @@
 ## AlizaMS 【CPU共通】【バージョン1.8.3】
 
 ### AlizaMSのインストール
-- 以下のリンクからインストーラーを入手できます。公式の配布は終了してしまいました。
-    - https://www.nemotos.net/l4n-abis/macOS_2025/AlizaMS-1.8.3.dmg
+- ターミナルから以下をコピーしてください。
+
+    ```
+    cd ~/Downloads
+    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/AlizaMS_setup_mac_abis.sh
+    bash AlizaMS_setup_mac_abis.sh
+
+    ```
 
 ### AlizaMSの確認
 - アプリケーションから AlizaMS を起動し、以下の画面が出れば大丈夫です。
@@ -164,9 +170,14 @@
 ## MRIcroGL 【CPU共通】【バージョン v1.2.20220720】
 
 ### MRIcroGLのインストール
-- MRIcroGL は以下のリンクからインストーラーを入手できます。
-    - https://github.com/rordenlab/MRIcroGL/releases/download/v1.2.20220720/MRIcroGL_macOS.dmg
+- ターミナルから以下をコピーします。
 
+    ```
+    cd ~/Downloads
+    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/MRIcroGL_setup_mac_abis.sh
+    bash MRIcroGL_setup_mac_abis.sh
+
+    ```
 ### MRIcroGLの確認
 - アプリケーションからMRIcroGLを実行し、起動すればOKです。
 
@@ -297,11 +308,6 @@
       git clone https://gitlab.com/kytk/kn-scripts.git
     fi
 
-    ```
-
-- パスを設定します。
-
-    ```
     cd ~/git/kn-scripts
     bash kn_addpath.sh
 
