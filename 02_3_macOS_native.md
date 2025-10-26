@@ -466,13 +466,17 @@
 
 ### SPM25のインストール
 
-- 以下のスクリプトで、SPM25をセットアップします。最終的には、ホームディレクトリの下に spm/spm25 ができます。
+- 以下のスクリプトで、SPM25をセットアップします。最終的には、ホームディレクトリの下に spm/spm25 ができます。ただし、すでに ~/spm/spm25 をセットアップされている方は、現在の spm25
 
     ```
     cd ~/Downloads
     curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_25.01.02.zip
-    mkdir -p ~/spm/spm25
-    unzip spm_25.01.02.zip -d ~/spm/spm25
+    mkdir -p ~/spm/
+    if [ ! -d ~/spm/spm25 ]; then
+      unzip spm_25.01.02.zip -d /tmp/ && mv /tmp/spm ~/spm/spm25
+    else
+      echo "spm25はすでに準備されています"
+    fi
     ```
 
 - この後、Matlabのパス設定で、/Users/ご自分のユーザ名/spm/spm25 を指定してください。
@@ -495,8 +499,12 @@
     ```
     cd ~/Downloads
     curl -O https://www.nitrc.org/frs/download.php/16713/conn22v2407.zip
-    mkdir -p ~/conn/conn22v2407
-    unzip conn22v2407.zip -d ~/conn/conn22v2407
+    mkdir -p ~/conn/
+    if [ ! -d ~/conn/conn22v2407 ]; then
+      unzip conn22v2407.zip -d /tmp/ && mv /tmp/conn  ~/conn/conn22v2407
+    else
+      echo "conn22v2407 はすでにセットアップされています"
+    fi
 
     ```
 
@@ -513,23 +521,40 @@
 
 ## SPM25 と CONN 22v2407 : **Matlab をお持ちでない場合**
 
-- SPM25は本家からApple SiliconとIntel mac用にそれぞれ動作するスタンドアロン版が公開されていますので、そちらを使用します。
+### Matlab Runtime R2025b のインストール
+
+- SPM25は本家からApple SiliconとIntel mac用にそれぞれ動作するスタンドアロン版が公開されているのですが、それについてくるMatlab Runtimeでは、CONNが動作しないことがわかったので、どちらも動くように Matlab Runtime R2025b をインストールします。以下からファイルを入手します。フォルダがたちあがったら、GUIでMatlab Runtime R2025bをインストールしてください。
+
+    ```
+    cd ~/Downloads
+    arch=$(uname -m)
+    if [ $arch = "arm64" ]; then 
+      curl -OL https://ssd.mathworks.com/supportfiles/downloads/R2025b/Release/0/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2025b_maca64.dmg
+      open .
+    else
+      curl -OL https://ssd.mathworks.com/supportfiles/downloads/R2025b/Release/0/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2025b_maci64.dmg.zip
+      unzip MATLAB_Runtime_R2025b_maci64.dmg.zip
+      open .
+    fi
+
+    ```
+
 
 ### SPM25 standalone のインストール
 
-- ターミナルに以下を入力し、SPM25 standalone を /Applications の下にインストールします。他のバージョンとの共存のために、フォルダ名をデフォルトの spm_standalone から spm25_standalone と変更しています。そして、その後、SPM用のMatlab Runtimeのインストーラーが入っているフォルダが開かれます。
+- ターミナルに以下を入力し、SPM25 standalone を /opt の下にインストールします。
 
     ```
     cd ~/Downloads
     arch=$(uname -m)
     if [ ${arch}=='arm64' ]; then
-      curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_standalone_25.01.02_macOS_Apple_Silicon.zip
-      unzip spm_standalone_25.01.02_macOS_Apple_Silicon.zip 
-      mv spm_standalone /Applications/spm25_standalone
+      curl -OL リンク先
+      sudo unzip spm25_standalone_arm64.zip /opt/
+      sudo chown -R $USER /opt/spm25_standalone
     else
-      curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_standalone_25.01.02_macOS_Intel.zip
-      unzip spm_standalone_25.01.02_macOS_Intel.zip
-      mv spm_standalone /Applications/spm25_standalone
+      curl -OL リンク先
+      sudo unzip spm25_standalone_amd64.zip /opt/
+      sudo chown -R $USER /opt/spm25_standalone
     fi
     case "$SHELL" in
       */bash)
@@ -547,29 +572,18 @@
     if ! grep -q 'Alias for SPM25' "$CONFIG_FILE"; then
       echo "" >> "$CONFIG_FILE"
       echo "# Alias for SPM25" >> "$CONFIG_FILE"
-      echo "alias spm25='/Applications/spm25_standalone/run_spm25.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> "$CONFIG_FILE"
+      echo "alias spm25='/opt/spm25_standalone/run_spm25.sh /Applications/MATLAB/MATLAB_Runtime/R2025b'" >> "$CONFIG_FILE"
     else
       echo "$CONFIG_FILE にはすでに SPM25 の設定が存在します"
     fi
-    open ~/Downloads/runtime_installer/
  
     ```
-
--  `Runtime_R2024b_for_spm_standalone_25.01.02` のアイコンが出てきます。こちらをダブルクリックしてインストールしてください。パスはデフォルトのまま変えないでください。インストールが終わると、"このインストールではさらに設定が必要です。環境変数 DYLD_LIRARY_PATH に以下を追加します" と表示されますが、これはしなくて大丈夫です。
-
-### ターミナルから起動するための設定
-
-- 以下をターミナルにコピペします。
-
-    ```
-    ```
-
 
 - 一度ターミナルを閉じます。
 
 ### SPM25 standalone の確認
 
-- ターミナルを起動した後、 `spm25` と入力すればSPMが起動します。ただ、初回は起動するまでに数分時間がかかるため、焦らずにお待ちください。
+- ターミナルを新しく起動した後、 `spm25` と入力すればSPMが起動します。ただ、初回は起動するまでに数分時間がかかるため、焦らずにお待ちください。
 
 
     ```
@@ -578,14 +592,14 @@
 
 ### CONN 22v2407 standalone のインストール
 
-- 注意: 2025年2月のABiSチュートリアルに参加された方は、/opt/standalone/の下にconn22v2407が入っています。こちらをそのまま使っていただいても問題ありません。その場合、以下の作業はしないでください。
-- 以下のスクリプトをターミナルにコピペすることで /Applications の下に conn22v2407 をインストールします。
+- 注意: 2025年2月のABiSチュートリアルに参加された方は、以下の作業をしなくて大丈夫です。ただし、SPM25のために、Matlab RuntimeがR2024とR2025と入ってしまうことをご容赦ください。もし、ディスク容量の関係でR2025に統一したい場合はお問い合わせください。
+
 
     ```
     cd ~/Downloads
     arch=$(uname -m)
     if [ $arch = 'arm64' ]; then
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_standalone_maca_R2024b.zip
+      curl -OL リンク先
       unzip conn22v2407_standalone_maca_R2024b.zip
       mv conn22v2407_standalone /Applications/
     else
@@ -619,7 +633,7 @@
 
 #### CONN 22v2407 standalone の確認
 
-- ターミナルを起動し、 `conn` とタイプすれば起動します。ただ、初回は起動するまでに数分時間がかかるため、焦らずにお待ちください。
+- ターミナルを新しく起動し、 `conn` とタイプすれば起動します。ただ、初回は起動するまでに数分時間がかかるため、焦らずにお待ちください。
 
     ```
     conn
