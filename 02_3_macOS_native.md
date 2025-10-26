@@ -218,8 +218,8 @@ source ~/.zprofile
 
     ```
     cd ~/Downloads
-    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/MRIcroGL_setup_mac_abis.sh
-    bash MRIcroGL_setup_mac_abis.sh
+    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/mricrogl_setup_mac_abis.sh
+    bash mricrogl_setup_mac_abis.sh
 
     ```
 ### MRIcroGLの確認
