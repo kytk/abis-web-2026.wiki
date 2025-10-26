@@ -410,11 +410,6 @@
       git clone https://gitlab.com/kytk/fs-scripts.git
     fi
 
-    ```
-
-- パスを設定します。
-
-    ```
     cd ~/git/fs-scripts
     bash fs_addpath.sh
 
@@ -466,17 +461,13 @@
 
 ### SPM25のインストール
 
-- 以下のスクリプトで、SPM25をセットアップします。最終的には、ホームディレクトリの下に spm/spm25 ができます。ただし、すでに ~/spm/spm25 をセットアップされている方は、現在の spm25
+- 以下のスクリプトで、SPM25をセットアップします。最終的には、ホームディレクトリの下に spm/spm25 ができます。ただし、すでに ~/spm/spm25 をセットアップされている方は、現在の spm25が優先されます。
 
     ```
     cd ~/Downloads
-    curl -L -O https://github.com/spm/spm/releases/download/25.01.02/spm_25.01.02.zip
-    mkdir -p ~/spm/
-    if [ ! -d ~/spm/spm25 ]; then
-      unzip spm_25.01.02.zip -d /tmp/ && mv /tmp/spm ~/spm/spm25
-    else
-      echo "spm25はすでに準備されています"
-    fi
+    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/spm25_setup_mac_abis.sh
+    bash spm25_setup_mac_abis.sh
+
     ```
 
 - この後、Matlabのパス設定で、/Users/ご自分のユーザ名/spm/spm25 を指定してください。
@@ -498,13 +489,8 @@
 
     ```
     cd ~/Downloads
-    curl -O https://www.nitrc.org/frs/download.php/16713/conn22v2407.zip
-    mkdir -p ~/conn/
-    if [ ! -d ~/conn/conn22v2407 ]; then
-      unzip conn22v2407.zip -d /tmp/ && mv /tmp/conn  ~/conn/conn22v2407
-    else
-      echo "conn22v2407 はすでにセットアップされています"
-    fi
+    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/conn22v2407_setup_mac_abis.sh
+    bash conn22v2407_setup_mac_abis.sh
 
     ```
 
@@ -527,55 +513,20 @@
 
     ```
     cd ~/Downloads
-    arch=$(uname -m)
-    if [ $arch = "arm64" ]; then 
-      curl -OL https://ssd.mathworks.com/supportfiles/downloads/R2025b/Release/0/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2025b_maca64.dmg
-      open .
-    else
-      curl -OL https://ssd.mathworks.com/supportfiles/downloads/R2025b/Release/0/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2025b_maci64.dmg.zip
-      unzip MATLAB_Runtime_R2025b_maci64.dmg.zip
-      open .
-    fi
+    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/matlab_MCR_R2025b_setup_mac_abis.sh
+    bash matlab_MCR_R2025b_setup_mac_abis.sh
 
     ```
 
 
 ### SPM25 standalone のインストール
 
-- ターミナルに以下を入力し、SPM25 standalone を /opt の下にインストールします。
+- ターミナルに以下を入力し、SPM25 standalone を /opt/standalone の下にインストールします。パスワードを聞かれたら本人のパスワードを入力してください。
 
     ```
     cd ~/Downloads
-    arch=$(uname -m)
-    if [ ${arch}=='arm64' ]; then
-      curl -OL リンク先
-      sudo unzip spm25_standalone_arm64.zip /opt/
-      sudo chown -R $USER /opt/spm25_standalone
-    else
-      curl -OL リンク先
-      sudo unzip spm25_standalone_amd64.zip /opt/
-      sudo chown -R $USER /opt/spm25_standalone
-    fi
-    case "$SHELL" in
-      */bash)
-        CONFIG_FILE="$HOME/.bash_profile"
-        ;;
-      */zsh)
-        CONFIG_FILE="$HOME/.zprofile"
-        ;;
-      *)
-        echo "エラー: bash または zsh のみ対応しています（現在のシェル: $SHELL）" >&2
-        exit 1
-        ;;
-    esac
-    
-    if ! grep -q 'Alias for SPM25' "$CONFIG_FILE"; then
-      echo "" >> "$CONFIG_FILE"
-      echo "# Alias for SPM25" >> "$CONFIG_FILE"
-      echo "alias spm25='/opt/spm25_standalone/run_spm25.sh /Applications/MATLAB/MATLAB_Runtime/R2025b'" >> "$CONFIG_FILE"
-    else
-      echo "$CONFIG_FILE にはすでに SPM25 の設定が存在します"
-    fi
+    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/spm25_standalone_setup_mac_abis.sh
+    bash spm25_standalone_setup_mac_abis.sh
  
     ```
 
@@ -597,38 +548,9 @@
 
     ```
     cd ~/Downloads
-    arch=$(uname -m)
-    if [ $arch = 'arm64' ]; then
-      curl -OL リンク先
-      unzip conn22v2407_standalone_maca_R2024b.zip
-      mv conn22v2407_standalone /Applications/
-    else
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_standalone_maci_R2024b.zip
-      unzip conn22v2407_standalone_maci_R2024b.zip
-      mv conn22v2407_standalone /Applications/
-    fi
-    echo '-XX:ReservedCodeCacheSize=256m' > /Applications/conn22v2407_standalone/conn.app/Contents/Resources/java.opts
-
-    case "$SHELL" in
-      */bash)
-        CONFIG_FILE="$HOME/.bash_profile"
-        ;;
-      */zsh)
-        CONFIG_FILE="$HOME/.zprofile"
-        ;;
-      *)
-        echo "エラー: bash または zsh のみ対応しています（現在のシェル: $SHELL）" >&2
-        exit 1
-        ;;
-    esac
-    
-    if ! grep -q 'Alias for CONN 22v2407' "$CONFIG_FILE"; then
-      echo "" >> "$CONFIG_FILE"
-      echo "# Alias for CONN 22v2407" >> "$CONFIG_FILE"
-      echo "alias conn='/Applications/conn22v2407_standalone/run_conn.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> "$CONFIG_FILE"
-    else
-      echo "$CONFIG_FILE にはすでに CONN 22v2407 の設定が存在します"
-    fi
+    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/conn22v2407_standalone_setup_mac_abis.sh
+    bash conn22v2407_standalone_setup_mac_abis.sh
+ 
     ```
 
 #### CONN 22v2407 standalone の確認
