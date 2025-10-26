@@ -73,6 +73,7 @@ case "$SHELL" in
     if ! grep -q "setopt interactive_comments GLOB_SUBST" ~/.zprofile 2>/dev/null; then
       echo >> ~/.zprofile
       echo "setopt interactive_comments GLOB_SUBST" >> ~/.zprofile
+      echo "#入力でエラーが出ることを抑制する設定が完了しました"
     fi
     ;;
   *)
