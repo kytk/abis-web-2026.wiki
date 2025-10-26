@@ -118,37 +118,36 @@ source ~/.zprofile
 
     ```
 
-- 最後にターミナルに `Next steps:` という表示が出てくるはずです。そこにある3行をターミナルにコピペしてください。Apple silicon か Intel macかによって変わります。以下をコピーしてもらってもかまいません。
+- インストール後、ターミナルに以下をコピペしてください。
 
-
-```
-case "$SHELL" in
-  */bash)
-    CONFIG_FILE="$HOME/.bash_profile"
-    ;;
-  */zsh)
-    CONFIG_FILE="$HOME/.zprofile"
-    ;;
-  *)
-    echo "エラー: bash/zsh のみ対応しています（現在のシェル: $SHELL）" >&2
-    exit 1
-    ;;
-esac
-
-if ! grep -q 'brew shellenv' "$CONFIG_FILE" 2>/dev/null; then
-  arch=$(uname -m)
-  if [ $arch = "arm64" ]; then
-    echo >> "$CONFIG_FILE"
-    echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> "$CONFIG_FILE"
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-  else
-    echo >> "$CONFIG_FILE"
-    echo 'eval "$(/usr/local/bin/brew shellenv)"' >> "$CONFIG_FILE"
-    eval "$(/usr/local/bin/brew shellenv)"
-  fi
-fi
-
-```
+    ```
+    case "$SHELL" in
+      */bash)
+        CONFIG_FILE="$HOME/.bash_profile"
+        ;;
+      */zsh)
+        CONFIG_FILE="$HOME/.zprofile"
+        ;;
+      *)
+        echo "エラー: bash/zsh のみ対応しています（現在のシェル: $SHELL）" >&2
+        exit 1
+        ;;
+    esac
+    
+    if ! grep -q 'brew shellenv' "$CONFIG_FILE" 2>/dev/null; then
+      arch=$(uname -m)
+      if [ $arch = "arm64" ]; then
+        echo >> "$CONFIG_FILE"
+        echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> "$CONFIG_FILE"
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+      else
+        echo >> "$CONFIG_FILE"
+        echo 'eval "$(/usr/local/bin/brew shellenv)"' >> "$CONFIG_FILE"
+        eval "$(/usr/local/bin/brew shellenv)"
+      fi
+    fi
+    
+    ```
 
 - すでにHomebrewをインストールされている方は以下によってアップデートしてください。
 
@@ -195,8 +194,8 @@ fi
 
     ```
     cd ~/Downloads
-    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/AlizaMS_setup_mac_abis.sh
-    bash AlizaMS_setup_mac_abis.sh
+    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/alizams_setup_mac_abis.sh
+    bash alizams_setup_mac_abis.sh
 
     ```
 
