@@ -60,6 +60,30 @@
 - この結果が、`/bin/zsh` ならば、zsh を使っています。このまま進めてください。
 - `/bin/bash` ならば、 bash を使っています。以下のコマンドで .zprofile となっているところは、.bash_profile に書き換える必要があります。注意してください。
 
+### zsh の設定
+
+- zshでは、コメントを意味する # を入力するとエラーになります。それを抑制するために以下を実行します。bash の場合は何も起こらないのでとりあえずコピペして問題ありません。
+
+```
+case "$SHELL" in
+  */bash)
+    echo "何もする必要はありません"
+    ;;
+  */zsh)
+    if ! grep -q "setopt interactive_comments GLOB_SUBST" ~/.zprofile; then
+      echo >> ~/.zprofile
+      echo "setopt interactive_comments GLOB_SUBST" >> ~/.zprofile
+    fi
+    ;;
+  *)
+    echo "エラー: bash/zsh のみ対応しています（現在のシェル: $SHELL）" >&2
+    exit 1
+    ;;
+esac
+
+source ~/.zprofile
+```
+
 
 ## git 【CPU共通】【バージョン指定なし】
 
