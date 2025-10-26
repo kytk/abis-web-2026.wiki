@@ -70,7 +70,7 @@ case "$SHELL" in
     echo "何もする必要はありません"
     ;;
   */zsh)
-    if ! grep -q "setopt interactive_comments GLOB_SUBST" ~/.zprofile; then
+    if ! grep -q "setopt interactive_comments GLOB_SUBST" ~/.zprofile 2>/dev/null; then
       echo >> ~/.zprofile
       echo "setopt interactive_comments GLOB_SUBST" >> ~/.zprofile
     fi
