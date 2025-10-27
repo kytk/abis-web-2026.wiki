@@ -337,7 +337,7 @@ source ~/.zprofile
 
 - これでFSLが立ち上がればOKです。2025年10月13日現在、6.0.7.18になっているかと思います。
 
-    <img src="img/fsl_6.0.7.15_macOS.png" width="25%">
+    <img src="img/fsl_6.0.7.18_macOS.png" width="25%">
 
 ----
 
