@@ -561,7 +561,7 @@ source ~/.zprofile
 
 ### Matlab Runtime R2025b のインストール
 
-- SPM25は本家からApple SiliconとIntel mac用にそれぞれ動作するスタンドアロン版が公開されているのですが、それについてくるMatlab Runtimeでは、CONNが動作しないことがわかったので、どちらも動くように Matlab Runtime R2025b をインストールします。以下からファイルを入手します。フォルダがたちあがったら、GUIでMatlab Runtime R2025bをインストールしてください。
+- SPM25は本家からApple SiliconとIntel mac用にそれぞれ動作するスタンドアロン版が公開されているのですが、それについてくるMatlab Runtimeでは、CONNが動作しないことがわかったので、どちらも動くように Matlab Runtime R2025b をインストールします。以下からファイルを入手します。フォルダがたちあがったら、GUIでMatlab Runtime R2025bをインストールしてください。なお、このインストーラーはダブルクリックしてから、最初の画面が出るまでに数分かかりますので辛抱強くお待ちください。
 
     ```
     cd ~/Downloads
