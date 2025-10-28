@@ -316,12 +316,12 @@ source ~/.zprofile
 ### FSLのインストール
 - 以下をターミナルから実行し、最新のfslinstaller.pyを入手し、実行します。
 - 下の例では、/usr/local/fsl にインストールする設定となっています。
-- これまでさまざまなケースで失敗してきましたが、以下の方法がうまくいくかと思います。具体的には、createFSLWrapper.py （とremoveFSLWrapper.py）を事前にダウンロードしておくことです。
 
 
     ```
     cd ~/Downloads
-    curl -OL "https://git.fmrib.ox.ac.uk/fsl/conda/installer/-/raw/main/fsl/installer/{fslinstaller.py,createFSLWrapper.py,removeFSLWrapper.py}"
+    curl -O "https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/releases/fslinstaller.py"
+
     /usr/bin/python3 fslinstaller.py -d /usr/local/fsl
 
     ```
