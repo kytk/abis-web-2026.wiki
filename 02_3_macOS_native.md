@@ -77,6 +77,8 @@ case "$SHELL" in
       echo "setopt interactive_comments GLOB_SUBST" >> ~/.zprofile
       echo "#入力でエラーが出ることを抑制する設定が完了しました"
     fi
+
+    source ~/.zprofile
     ;;
   *)
     echo "エラー: bash/zsh のみ対応しています（現在のシェル: $SHELL）" >&2
@@ -84,7 +86,6 @@ case "$SHELL" in
     ;;
 esac
 
-source ~/.zprofile
 ```
 
 
