@@ -1,6 +1,6 @@
 チュートリアルでは、受講者にご自身でPCを準備して頂き、実際に操作しながらコマンドラインについて学んでいきます。PCのスペックについては、以下の**推奨条件**を参考にして下さい。
 
-- OS: Windows 11 64bit版 または macOS 13 (Big Sur) 〜 macOS 15 (Sequoia)
+- OS: Windows 11 64bit版 または macOS 14 (Sonoma) 〜 macOS 15 (Sequoia)
     - 注意: macOS 26 はnativeのFreeSurferが対応していません。macOS 26をお使いの場合は、Docker Desktopをご利用ください。
 - CPU:
     - Windows: Intel Core i5（クロック周波数2.0GHz以上）以上、または AMD Ryzen 5以上の性能を有するもの
