@@ -161,9 +161,10 @@ esac
     ```
 
 ### Homebrewの確認
-- 以下でbrewでインストールできるアプリが確認できます。
+- 正しくインストールされると `brew help | head -n 1` で "Example usage:" と表示されます。
+
     ```
-    brew list
+    brew help | head -n 1
 
     ```
 
@@ -413,12 +414,12 @@ esac
 
 ### ANTs 【CPU共通スクリプト】【バージョン指定なし】
 #### ANTsのインストール
-- ターミナルに以下をコピペします。
+- ターミナルに以下をコピペします。お使いのmacOSに最適になるようにコンパイルされます。環境によって、20-30分程度かかります。
 
     ```
     cd ~/Downloads
-    curl -OL https://raw.githubusercontent.com/kytk/abis-web-2026/refs/heads/main/code/ants_setup_mac_abis.sh
-    bash ants_setup_mac_abis.sh
+    curl -O https://gitlab.com/kytk/kn-scripts/-/raw/main/ANTs_installer_macOS.sh
+    bash ANTs_installer_macOS.sh
 
     ```
 
