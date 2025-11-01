@@ -434,6 +434,12 @@ esac
     ```
 
 - "call ANTS or ANTS --help" と出れば大丈夫です。
+- その後、過去のANTsを以下のコマンドで消します。
+
+    ```
+    cd $HOME
+    rm -rf ANTS_prev*
+    ```
 
 ----
 
