@@ -17,7 +17,7 @@ macOSで自身でセットアップするのに自信がない方は Dockerコ�
     - [Windows: Dockerのセットアップ](02_1_Windows_Docker)
     - [macOS: Dockerのセットアップ](02_2_macOS_Docker)
     - [macOS: ネイティブ環境でのソフトウェアセットアップ](02_3_macOS_native) 
-    - [Lin4Neuro Starter model](02_4_Lin4Neuro_Starter_model) **現在準備中**
+    - Lin4Neuro Starter model **現在準備中**
 
 - チュートリアル用テキスト・データ配布リポジトリのセットアップ
     - [2025年12月](03_1_202512) 
