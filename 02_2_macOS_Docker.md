@@ -172,11 +172,6 @@
 
     <img src="img/docker-mac-12.svg" >
 
-- コンテナイメージのダウンロード後、左サイドバーの "Images" をクリックします。Image IDの冒頭が "2b55" で始まっていれば最新版です。
-- なお、スクリーンショットは Intel mac で作成しました。Apple siliconの macOSの場合、kytk/abis-2026 の後に、 !AMD64 のような表示がされます。これは、問題ありません。
-
-    <img src="img/docker-mac-13.svg" >
-
 <a id="anchorI"></a>
 
 ## コンテナの起動
