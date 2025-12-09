@@ -106,7 +106,12 @@
 
     <img src="img/docker-win-09.svg" >
 
-- コンテナイメージのダウンロード後、左サイドバーの "Images" をクリックします。Image IDの冒頭が "ed6e" で始まっていれば最新版です。
+- コンテナイメージのダウンロード後、左サイドバーの "Images" をクリックします。Image IDの冒頭が "ed6e" か "2b55" から始まっていれば最新版です。
+
+    - 注: Dockerイメージには ID と Digest という2つの情報があります。今回のabis-2026　の Image ID と Digest は以下になっています。
+        - Image ID: 2b5585381469
+        - Digest: sha256:ed6e945a59244b1e2d8729f7782e42cb85e0a2ea9ebc8052f26188fbcc64c5e3
+    - Docker Desktop で、"ID" に、Image IDが出る場合と、Digest の sha256 の後の文字列が出る場合があります。
 
     <img src="img/docker-win-10.svg" >
 
