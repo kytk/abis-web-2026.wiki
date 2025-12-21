@@ -112,8 +112,7 @@
 - 約30GBのコンテナイメージがダウンロードされ、展開されます。
 - 環境によりますが、40-50分程度かかります。
 
-    <img src="img/docker-win-07.svg" >
-    <img src="img/docker-win-08.svg" >
+    <img src="img/docker-win-26.svg" >
 
 - コンテナイメージのダウンロード後、ターミナルから以下をタイプしてください。
 
@@ -123,10 +122,8 @@
 
 - ここで以下のようになっていれば大丈夫です。IDは違うこともあります。気にしないでください。
 
-    ```
-    IMAGE                  ID            DISK USAGE  CONTENT SIZE  EXTRA
-    kytk/abis-2026:latest  c2f1aafdd532        87GB        29.2GB
-    ```
+    <img src="img/docker-win-27.svg" >
+
 
 <a id="anchorG"></a>
 
