@@ -19,7 +19,7 @@ macOSで自身でセットアップするのに自信がない方は Dockerコ�
     - [Windows: WSLのセットアップ](02_1_WSL_Ubuntu) **12月21日追加。1月、2月の受講のためにはここを必ず実行してください**
     - [macOS: Dockerのセットアップ](02_2_macOS_Docker)
     - [macOS: ネイティブ環境でのソフトウェアセットアップ](02_3_macOS_native) 
-    - [Lin4Neuro Starter model[(02_4_Lin4Neuro_Starter_model)
+    - [Lin4Neuro Starter model](02_4_Lin4Neuro_Starter_model)
 
 - チュートリアル用テキスト・データ配布リポジトリのセットアップ
     - [2025年12月](03_1_202512) 
