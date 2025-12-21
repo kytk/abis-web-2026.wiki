@@ -6,24 +6,33 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
 
 ## Powerstep Tower for Lin4Neuro, Lin4Neuro Starter model をすでにご購入の方へのインストラクション
 
-### FreeSurfer
-
-### FreeSurferのインストール
-- リポジトリのアップデートをお願いします。以下をコピペしてください。
+- Lin4Neuro 22.04 を前提にしています。もし、お使いのマシンが 20.04 の場合、個別に相談してください。
+- ご自身のバージョンは以下で確認できます。
 
     ```
-    codename=$(lsb_release -c | cut -f 2)
-    cd ~/git/lin4neuro-${codename}
+    cat /etc/lsb_release
+    ```
+
+- 以下で、lin4neuro-jammy をアップデートします。
+
+    ```
+    cd ~/git/lin4neuro-jammy
     git pull
     ```
 
+
+
+### FreeSurfer
+
+### FreeSurferのインストール
+
 - FreeSurfer のライセンスを取得してください。https://surfer.nmr.mgh.harvard.edu/registration.html　に必要事項を記入すると、licnse.txt が添付されたメールが送られてきます。それを、Lin4Neuroの Donwloads の下に保存してください。
 
-- 以下で、FreeSurfer 7.4.1 のインストールを実行します。
+- 以下で、FreeSurfer 8.1.0 のインストールを実行します。
 
     ```
     cd installer-scripts
-    ./freesurfer7.4.1_installer.sh
+    ./freesurfer8.1.0_installer.sh
     ```
 
 - まず、以下の質問が出ます。これは `yes` とタイプしてください。
@@ -33,13 +42,6 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
     You need to prepare license.txt beforehand.
     license.txt should be placed in /home/kiyotaka/Downloads
     Are you sure you want to begin the installation of FreeSurfer? (yes/no)
-    ```
-
-- 次の質問はVirtualBox関連です。これは、`no` とタイプしてください。
-
-    ```
-    Begin installation.
-    Do you want to modify recon-all for VirtualBox environment? (yes/no)
     ```
 
 - そうすると、インストールがはじまります。数時間かかると思ってください。インストールが終わると以下の画面になります。
@@ -54,27 +56,18 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
 - ターミナルを一度終了し、新たにターミナルを起動してください。ターミナルの上に以下の表示がされていることを確認してください。
 
     ```
-    -------- freesurfer-linux-ubuntu22_x86_64-7.4.1-20230614-7eb8460 --------
+    -------- freesurfer-linux-ubuntu22_x86_64-8.1.0-20250719-f30dfed --------
     Setting up environment for FreeSurfer/FS-FAST (and FSL)
-    FREESURFER_HOME   /usr/local/freesurfer/7.4.1
-    FSFAST_HOME       /usr/local/freesurfer/7.4.1/fsfast
+    FREESURFER_HOME   /usr/local/freesurfer/8.1.0
+    FSFAST_HOME       /usr/local/freesurfer/8.1.0/fsfast
     FSF_OUTPUT_FORMAT nii.gz
-    SUBJECTS_DIR      /home/kiyotaka/freesurfer/7.4.1/subjects
-    MNI_DIR           /usr/local/freesurfer/7.4.1/mni
+    SUBJECTS_DIR      /home/brain/freesurfer/8.1.0/subjects
+    MNI_DIR           /usr/local/freesurfer/8.1.0/mni
     FSL_DIR           /usr/local/fsl
     ```
 
 - もし、FreeSurferの前のバージョンもあらわれているような状態のときは、`gedit ~/.bash_aliases` で、Freesurferの前のバージョンの設定のところで、行頭に `#` をつけてコメントアウトしてください。
 
-- テストします。以下を実行してください。
-
-    ```
-    fs_check_install.sh
-    ```
-
-- この結果、以下の表示がされれば成功です。
-
-    ![freesurfer_check](https://github.com/kytk/abis-web-2024/assets/3321601/0066e9cb-0dd1-44c9-a894-86e5c4595e25)
 
 ### FreeSurferスクリプトのセットアップ
 
@@ -112,6 +105,18 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
 
 - この結果が `Success! fs-scripts is added to path.` となれば設定完了です。
 
+- FreeSurferのテストをします。以下を実行してください。
+
+    ```
+    fs_check_install.sh
+    ```
+
+- この結果、以下の表示がされれば成功です。
+
+    ![freesurfer_check](https://github.com/kytk/abis-web-2024/assets/3321601/0066e9cb-0dd1-44c9-a894-86e5c4595e25)
+
+
+
 ### Matlab Compiler Runtime (MCR) のインストール
 
 - FreeSurfer用に、Matlab MCRをインストールします。
@@ -121,59 +126,6 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
     ./fs7_dl_mcr2019b.sh
     ```
 
-### 拡散MRI
-
-## NODDI toolbox
-
-### Matlab Runtime R2024b の入手
-
-- ターミナルに以下を入力し、Matlab Runtime R2022b を入手します。
-
-    ```
-    codename=$(lsb_release -c | cut -f 2)
-    cd ~/git/lin4neuro-${codename}/installer-scripts
-    ./mcr_R2024b_installer.sh
-    ```
-
-### NODDI toolbox のインストール
-
-- 以下でNODDI toolboxをダウンロードし、/usr/local にインストールします
-
-    ```
-    cd ~/Downloads
-    curl -O https://www.nemotos.net/l4n-abis/NODDI_jammy_R2024b.zip
-    sudo unzip NODDI_jammy_R2024b.zip -d /usr/local/
-    ```
-
-### NODDI Toolbox の確認
-
-- 以下で確認します
-    ```
-    /usr/local/NODDI/run_NODDIGUITool.sh /usr/local/MATLAB/MCR/R2024b/
-
-    ```
-
-- 以下のような画面が出ればOKです。
-
-    <img src=img/noddi_toolbox_linux.png width="60%">
-
-- 最後に以下を行い、`noddi` というコマンドで立ち上がるようにします。
-
-    ```
-    echo >> ~/.bash_aliases
-    echo '# NODDI toolbox' >> ~/.bash_aliases
-    echo "alias noddi='/usr/local/NODDI/run_NODDIGUITool.sh /usr/local/MATLAB/MCR/R2024b/'" >> ~/.bash_aliases
-    source ~/.bashrc
-
-    ```
-
-- ターミナルを一度閉じ、改めて起動して、以下のコマンドで NODDI toolbox の画面が起動するか確認してください。
-
-    ```
-    noddi
-
-    ```
-
 ### 安静時fMRI
 
 ### CONN standalone のインストール
@@ -181,8 +133,7 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
 - 以下で conn standalone をインストールします
 
     ```
-    codename=$(lsb_release -c | cut -f 2)
-    cd ~/git/lin4neuro-${codename}/installer-scripts
+    cd ~/git/lin4neuro-jammy/installer-scripts
     ./conn22v2407_installer_R2024b.sh
     source ~/.bashrc
 
@@ -198,26 +149,16 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
 
 ### タスクfMRI
 
-### SPM12 standalone のインストール
-
-- まず、SPM standalone が入っているかを確認します。
+### SPM25 standalone のインストール
 
     ```
-    ls /usr/local | grep spm12_standalone
-    ```
-
-- これで `spm12_standalone` と出力されたら、SPMは入っています。何もする必要はありません。入っていない場合に以下を実行してください。SPMの最初の画面が立ち上がるので、"Quit"で一度閉じてください。
-
-
-    ```
-    codename=$(lsb_release -c | cut -f 2)
-    cd ~/git/lin4neuro-${codename}/installer-scripts
-    ./spm12_installer_R2024b.sh 
+    cd ~/git/lin4neuro-jammy/installer-scripts
+    ./spm25_installer_R2024b.sh 
     source ~/.bashrc
 
     ```
 
-### SPM12 standalone の確認
+### SPM25 standalone の確認
 
 - 以下でSPMが起動するか確認します。
 
