@@ -53,6 +53,14 @@ Windowsの方は、Docker Desktopの他に、WSL ubuntu を入れていただき
 
     - そうすると、 `abis-2026` がダウンロードされます。
 
+- さらに、Ubuntuのリポジトリをアップデートをし、 `python3-venv` をインストールします。
+
+    ```
+    sudo apt update
+    sudo apt install python3-venv
+    ```
+
+
 - 2026年1月、2月のデータは、ここでダウンロードしていただきますので、それぞれの回の事前準備をご覧ください。
 
     <img src="img/docker-win-31.svg" >
