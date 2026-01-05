@@ -32,7 +32,25 @@ Windowsの方は、Docker Desktopの他に、WSL ubuntu を入れていただき
         wsl -d ubuntu
         ```
 
-    - 外付けSSDに移動します。この例では、外付けSSDはEドライブなので、 `/mnt/e/share` に移動します。もし、Dドライブならば、 `/mnt/d/share` としてください。
+    - Ubuntuのリポジトリをアップデートをします。パスワードを聞かれますので、先程設定したパスワードを入力します。なお、入力しても何も表示されませんので、自分を信じてタイプしてEnterを押してください。
+
+        ```
+        sudo apt update
+        ```
+
+    <img src="img/docker-win-31.svg" >
+
+
+    - 以下のコマンドで、 `python3-venv` をインストールします。
+
+        ```
+        sudo apt install -y python3-venv
+        ```
+
+    <img src="img/docker-win-32.svg" >
+
+
+    - 外付けSSDに移動します。この例では、外付けSSDは Dドライブなので、 `/mnt/d/share` に移動します。もし、Eドライブならば、 `/mnt/e/share` としてください。
 
         ```
         cd /mnt/e/share
@@ -53,14 +71,8 @@ Windowsの方は、Docker Desktopの他に、WSL ubuntu を入れていただき
 
     - そうすると、 `abis-2026` がダウンロードされます。
 
-- さらに、Ubuntuのリポジトリをアップデートをし、 `python3-venv` をインストールします。
-
-    ```
-    sudo apt update
-    sudo apt install python3-venv
-    ```
+    <img src="img/docker-win-32.svg" >
 
 
 - 2026年1月、2月のデータは、ここでダウンロードしていただきますので、それぞれの回の事前準備をご覧ください。
 
-    <img src="img/docker-win-31.svg" >
