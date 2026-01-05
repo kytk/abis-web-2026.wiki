@@ -1,3 +1,5 @@
+2026/1/5追記: python3-venv のインストールについて追記しました。
+
 Windowsの方は、Docker Desktopの他に、WSL ubuntu を入れていただきます。このUbuntuは、GUIではなく、コマンドラインだけなので軽量です。
 
 以下のようにされてください。
